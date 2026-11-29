@@ -88,6 +88,22 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 }
 
+/* Letter spacing and fixed-width cells split joined Arabic letters apart. Unlayered, so these beat
+   the `tracking-*` and `font-mono` utilities; Latin text keeps the mono stack via unicode-range. */
+@font-face {
+  font-family: "T3 Arabic Proportional";
+  src: local("Segoe UI"), local("Geeza Pro"), local("Noto Sans Arabic"), local("Arial");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:lang(ar) {
+  letter-spacing: normal;
+}
+
+:lang(ar) .font-mono {
+  font-family: "T3 Arabic Proportional", var(--font-mono);
+}
+
 :root {
   --app-scrollbar-width: 6px;
   --appearance-contrast-base: 100%;
