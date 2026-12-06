@@ -648,7 +648,7 @@ export default function PdfViewer(props: {
       ) : null}
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         {ready && findOpen ? (
-          <div className="absolute top-2 right-3 z-10 w-[min(18rem,calc(100%-1.5rem))]">
+          <div className="absolute top-2 end-3 z-10 w-[min(18rem,calc(100%-1.5rem))]">
             <InputGroup variant="popover" size="lg" role="search" aria-label={gt`Find in PDF`}>
               <InputGroupInput
                 ref={find}
@@ -679,7 +679,7 @@ export default function PdfViewer(props: {
               />
               <InputGroupAddon align="inline-end" inset="pill">
                 {query && !findError ? (
-                  <span role="status" className="pr-1 text-xs tabular-nums text-muted-foreground">
+                  <span role="status" className="pe-1 text-xs tabular-nums text-muted-foreground">
                     {finding
                       ? gt`Searching…`
                       : `${matches.length ? match + 1 : 0}/${matches.length}`}

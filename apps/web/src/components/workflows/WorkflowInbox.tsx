@@ -1137,7 +1137,7 @@ export function WorkflowInbox({
                 }}
               />
               {filter.text === "" ? (
-                <Kbd className="absolute top-1/2 right-1.5 -translate-y-1/2">/</Kbd>
+                <Kbd className="absolute top-1/2 end-1.5 -translate-y-1/2">/</Kbd>
               ) : null}
             </div>
             {allRuns ? (
@@ -1512,10 +1512,10 @@ function InboxRowItem({
       aria-setsize={count}
       data-inbox-row={row.key}
       className={cn(
-        "group flex h-8 cursor-pointer items-center gap-2 border-l-2 pr-3 pl-2.5 text-sm",
+        "group flex h-8 cursor-pointer items-center gap-2 border-s-2 pe-3 ps-2.5 text-sm",
         current
-          ? "border-l-primary bg-accent group-focus-visible/list:ring-1 group-focus-visible/list:ring-ring group-focus-visible/list:ring-inset"
-          : "border-l-transparent hover:bg-accent/50",
+          ? "border-s-primary bg-accent group-focus-visible/list:ring-1 group-focus-visible/list:ring-ring group-focus-visible/list:ring-inset"
+          : "border-s-transparent hover:bg-accent/50",
         answered !== null && "text-muted-foreground",
       )}
       onClick={onPick}

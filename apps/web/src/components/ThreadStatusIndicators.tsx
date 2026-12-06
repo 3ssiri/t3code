@@ -781,7 +781,7 @@ function LinkedPullRequestMiniListItem({
       onOpenPullRequest={onOpenPullRequest}
     >
       {line.stack ? (
-        <span className="ml-auto shrink-0 pl-1 text-3xs">
+        <span className="ms-auto shrink-0 ps-1 text-3xs">
           {line.stack.kind === "native" ? (
             <T context="a native stack of pull requests">stack</T>
           ) : (

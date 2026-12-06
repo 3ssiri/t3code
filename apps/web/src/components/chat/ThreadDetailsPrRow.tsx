@@ -345,7 +345,7 @@ export function ThreadDetailsPrRow({
                 <span className="min-w-0 truncate font-medium text-foreground">{detail.title}</span>
                 <span className="shrink-0 text-muted-foreground">#{detail.number}</span>
               </div>
-              <div className="grid gap-1.5 pl-0.5 text-xs text-muted-foreground">
+              <div className="grid gap-1.5 ps-0.5 text-xs text-muted-foreground">
                 <div className="flex min-w-0 items-center gap-2">
                   <statePresentation.Icon
                     aria-hidden
@@ -410,7 +410,7 @@ export function ThreadDetailsPrRow({
                   <PullRequestChangeBreakdownRows
                     environmentId={environmentId}
                     reference={reference}
-                    className="pl-5 text-foreground/75"
+                    className="ps-5 text-foreground/75"
                   />
                 ) : null}
               </div>

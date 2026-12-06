@@ -249,7 +249,7 @@ function terminalProcessLabel(count: number, resolve: MessageResolver): string {
 
 // The compact provider's instance badge hangs 0.1875rem past the icon's right and bottom edges.
 // A clipped line ending in it keeps that much room past its right edge without moving its items.
-const LINE_BADGE_ROOM_CLASS_NAME = "-mr-0.75 pr-0.75";
+const LINE_BADGE_ROOM_CLASS_NAME = "-me-0.75 pe-0.75";
 
 function SidebarProviderStack(props: {
   thread: SidebarThreadSummary;
@@ -1828,10 +1828,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                     variantAction === "settle" &&
                       showSnoozeButton &&
                       !isWoke &&
-                      "group-any-hover/sidebar-row:pointer-events-none group-any-hover/sidebar-row:absolute group-any-hover/sidebar-row:right-0",
+                      "group-any-hover/sidebar-row:pointer-events-none group-any-hover/sidebar-row:absolute group-any-hover/sidebar-row:end-0",
                     // The open menu takes the row's hover, so it holds the label where hover put it.
                     // A Woke label stays in the layout, or the buttons slide from under the pointer.
-                    snoozeMenuOpen && !isWoke && "pointer-events-none absolute right-0 opacity-0",
+                    snoozeMenuOpen && !isWoke && "pointer-events-none absolute end-0 opacity-0",
                   )}
                 >
                   {pendingSync ? (
@@ -2055,7 +2055,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             ) : (
               <span
                 className={cn(
-                  "group/sidebar-status-slot relative ml-auto flex h-5 shrink-0 items-stretch justify-end text-xs",
+                  "group/sidebar-status-slot relative ms-auto flex h-5 shrink-0 items-stretch justify-end text-xs",
                   // Room for the time or status only when the slot shows one.
                   statusInSlot && "min-w-8",
                   props.sweepAction !== null && "hidden",
@@ -2067,11 +2067,11 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                     isWokeStatus && statusInSlot && !pendingSync
                       ? "pointer-events-auto"
                       : cn(
-                          "pointer-events-none group-has-[:focus-visible]/sidebar-status-slot:absolute group-has-[:focus-visible]/sidebar-status-slot:right-0 group-has-[:focus-visible]/sidebar-status-slot:opacity-0 group-any-hover/sidebar-row:absolute group-any-hover/sidebar-row:right-0 group-any-hover/sidebar-row:opacity-0",
+                          "pointer-events-none group-has-[:focus-visible]/sidebar-status-slot:absolute group-has-[:focus-visible]/sidebar-status-slot:end-0 group-has-[:focus-visible]/sidebar-status-slot:opacity-0 group-any-hover/sidebar-row:absolute group-any-hover/sidebar-row:end-0 group-any-hover/sidebar-row:opacity-0",
                           // The open menu takes the row's hover, so it holds the label where hover
                           // put it. A Woke label stays in the layout, or the buttons slide from
                           // under the pointer.
-                          snoozeMenuOpen && "absolute right-0 opacity-0",
+                          snoozeMenuOpen && "absolute end-0 opacity-0",
                         ),
                     "flex items-center self-center justify-self-end tabular-nums text-secondary-label",
                   )}
