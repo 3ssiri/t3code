@@ -3,6 +3,7 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
+import { isMessageTree, treeToIcu } from "./message-tree.mjs";
 
 const FSI = "\u2068";
 const PDI = "\u2069";
@@ -202,6 +203,11 @@ function selectSignatures(shape) {
 
 /** Returns lines "<key> <rule> <detail>". */
 export function validateEntry(key, en, ar, opts = {}) {
+  // Plain strings already read as ICU; only argument trees need converting.
+  if ((Array.isArray(en) || Array.isArray(ar)) && isMessageTree(en) && isMessageTree(ar)) {
+    en = treeToIcu(en);
+    ar = treeToIcu(ar);
+  }
   const keepEnglish = opts.keepEnglish ?? new Set();
   const forbidden = opts.forbidden ?? [];
   const found = new Map(); // rule -> details

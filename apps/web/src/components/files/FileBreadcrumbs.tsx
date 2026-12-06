@@ -31,6 +31,7 @@ import {
 } from "./filePath";
 import { useProjectEntriesQuery } from "./projectFilesQueryState";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
+import { TooltipPath } from "~/components/ui/tooltip";
 
 interface FileBreadcrumbsProps {
   readonly cwd: string;
@@ -65,7 +66,7 @@ function BreadcrumbLabel(props: {
           )}
         />
       }
-      label={props.pathLabel}
+      label={<TooltipPath>{props.pathLabel}</TooltipPath>}
     >
       {props.label}
     </SharedTooltipTrigger>
@@ -151,8 +152,8 @@ function BreadcrumbMenuContent(props: {
         ) : children.length === 0 ? (
           <MenuItem disabled>
             {entriesTruncated
-              ? gt("No entries from this folder are available in the partial workspace index.")
-              : gt("This folder is empty.")}
+              ? gt`No entries from this folder are available in the partial workspace index.`
+              : gt`This folder is empty.`}
           </MenuItem>
         ) : (
           <MenuRadioGroup
@@ -176,7 +177,7 @@ function BreadcrumbMenuContent(props: {
                         )}
                       />
                     }
-                    label={entry.path}
+                    label={<TooltipPath>{entry.path}</TooltipPath>}
                     side="inline-end"
                   >
                     {entry.label}
@@ -252,7 +253,7 @@ function FolderContentsMenu(props: FileBreadcrumbsProps & { readonly crumb: File
         render={
           <button
             type="button"
-            aria-label={gt("Browse {folder}", { folder: props.crumb.label })}
+            aria-label={gt`Browse ${{ folder: props.crumb.label }}`}
             className="relative mx-0.5 flex h-5 w-4 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground/60 outline-none pointer-coarse:after:absolute pointer-coarse:after:-inset-3 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-popup-open:bg-accent data-popup-open:text-foreground"
           />
         }
@@ -296,7 +297,7 @@ function FolderBreadcrumb(props: {
           )}
         />
       }
-      label={props.crumb.path || props.projectName}
+      label={props.crumb.path ? <TooltipPath>{props.crumb.path}</TooltipPath> : props.projectName}
     >
       <span className="block truncate">{props.crumb.label}</span>
     </SharedTooltipTrigger>
@@ -312,7 +313,7 @@ export function FileBreadcrumbs(props: FileBreadcrumbsProps) {
   const gt = useGT();
 
   return (
-    <nav aria-label={gt("File path")} className="flex h-full">
+    <nav aria-label={gt`File path`} className="flex h-full">
       <ol className="flex items-center">
         {breadcrumbs.map((crumb, index) => {
           const current = index === currentIndex;

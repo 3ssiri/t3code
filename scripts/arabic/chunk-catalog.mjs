@@ -3,6 +3,7 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
+import { icuToTree, isMessageTree, treeToIcu } from "./message-tree.mjs";
 import { scanIcu } from "./validate-catalog.mjs";
 
 const FSI = "\u2068";
@@ -70,7 +71,10 @@ function runSplit(args) {
   NodeFS.mkdirSync(args.out, { recursive: true });
   const chunks = splitCatalog(en, size);
   chunks.forEach((chunk, idx) => {
-    writeJson(NodePath.join(args.out, `chunk-${pad(idx + 1)}.en.json`), chunk);
+    const source = Object.fromEntries(
+      Object.entries(chunk).map(([k, v]) => [k, isMessageTree(v) ? treeToIcu(v) : v]),
+    );
+    writeJson(NodePath.join(args.out, `chunk-${pad(idx + 1)}.en.json`), source);
     const ctx = {};
     for (const key of Object.keys(chunk)) if (context[key]) ctx[key] = context[key];
     writeJson(NodePath.join(args.out, `chunk-${pad(idx + 1)}.context.json`), ctx);
@@ -86,10 +90,11 @@ function runMerge(args) {
   const chunks = files.map((f) => {
     const chunk = readJson(NodePath.join(args.chunks, f));
     return Object.fromEntries(
-      Object.entries(chunk).map(([k, v]) => [
-        k,
-        typeof v === "string" ? isolatePlaceholders(v) : v,
-      ]),
+      Object.entries(chunk).map(([k, v]) => {
+        if (typeof v !== "string") return [k, v];
+        const isolated = isolatePlaceholders(v);
+        return [k, isMessageTree(en[k]) ? icuToTree(isolated) : isolated];
+      }),
     );
   });
   const merged = mergeChunks(en, chunks, files);
