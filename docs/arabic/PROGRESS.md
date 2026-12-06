@@ -73,34 +73,34 @@ https://github.com/pingdotgg/t3code/discussions/37962#discussioncomment-19719468
 
 ## آخر مزامنة
 
-- التاريخ: 2026-11-29
-- الهدف: `upstream/main` عند `0fbd32628b41e1de98f14b2ac178b50409cabc91`
+- التاريخ: 2026-12-06
+- الهدف: `upstream/main` عند `1a63cea3d7bbcae07d11bda56af31f600d2a63da`
 - عدد المفاتيح الجديدة بلا ترجمة: 0
-- الأيام الباقية من مهلة الرد: 3
-- ملاحظات الفاحص: 37
+- الأيام الباقية من مهلة الرد: -4
+- ملاحظات الفاحص: 34
 
 أول 20 ملاحظة (التطبيق والمفتاح والقاعدة):
 
-- `web:035aab5e99159bd8` — bidi-isolate
-- `web:1a04c8d36a7b29d3` — bidi-isolate
-- `web:1e89798e3a9050c6` — bidi-isolate
-- `web:c3ab6f9e8b29fbf1` — bidi-isolate
-- `web:f7b40089dae502b6` — bidi-isolate
-- `web:161135f0aea4d1ca` — bidi-isolate
-- `web:bf45d68027d21097` — bidi-isolate
-- `web:b7c07326bcac9d32` — bidi-isolate
-- `web:137bf11a29363d75` — bidi-isolate
-- `web:dc52330df5cc4586` — bidi-isolate
-- `web:cb9f65e224af203d` — bidi-isolate
-- `web:5603f949e77925d5` — bidi-isolate
-- `web:93a6d008cde82198` — bidi-isolate
-- `web:79e3840f1ef8741e` — bidi-isolate
-- `web:1d5f687593c4e8ed` — bidi-isolate
-- `web:3db385bf17d8f48e` — bidi-isolate
-- `web:652e3aad21933d17` — bidi-isolate
-- `web:fc3bfdc366686e4b` — bidi-isolate
-- `web:90d1efbdea5f026b` — bidi-isolate
-- `web:4a12506938295127` — bidi-isolate
+- `web:795d518c8f085157` — bidi-isolate
+- `web:d1b3f4aa69283c36` — bidi-isolate
+- `web:020ad88a80ac8aa5` — bidi-isolate
+- `web:435de8cfdaf4f8f6` — bidi-isolate
+- `web:0c6e1cc420310b66` — bidi-isolate
+- `web:408c27891222a45e` — bidi-isolate
+- `web:f1a84eb2e1519fa6` — bidi-isolate
+- `web:a40d84c68a83d365` — bidi-isolate
+- `web:624adfca6a962529` — bidi-isolate
+- `web:045ede436cff0fe1` — bidi-isolate
+- `web:1c528b5b00db717f` — bidi-isolate
+- `web:76e2fbdd0af19a6b` — bidi-isolate
+- `web:89ff0ce41685e2e8` — bidi-isolate
+- `web:fded5ecafb4a8e2c` — bidi-isolate
+- `web:81166a3a6d78cf1e` — bidi-isolate
+- `web:8b47a54db7cec7b7` — bidi-isolate
+- `web:bc4bdc80662d1fb0` — bidi-isolate
+- `web:58eacccf4f9beae1` — bidi-isolate
+- `web:aaa7548f8f1caed4` — bidi-isolate
+- `web:eda6494582f84615` — bidi-isolate
 
 ## طريقة التشغيل والفحص على هذا الجهاز
 
