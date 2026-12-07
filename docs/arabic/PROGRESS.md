@@ -77,30 +77,7 @@ https://github.com/pingdotgg/t3code/discussions/37962#discussioncomment-19719468
 - الهدف: `upstream/main` عند `1a63cea3d7bbcae07d11bda56af31f600d2a63da`
 - عدد المفاتيح الجديدة بلا ترجمة: 0
 - الأيام الباقية من مهلة الرد: -4
-- ملاحظات الفاحص: 34
-
-أول 20 ملاحظة (التطبيق والمفتاح والقاعدة):
-
-- `web:795d518c8f085157` — bidi-isolate
-- `web:d1b3f4aa69283c36` — bidi-isolate
-- `web:020ad88a80ac8aa5` — bidi-isolate
-- `web:435de8cfdaf4f8f6` — bidi-isolate
-- `web:0c6e1cc420310b66` — bidi-isolate
-- `web:408c27891222a45e` — bidi-isolate
-- `web:f1a84eb2e1519fa6` — bidi-isolate
-- `web:a40d84c68a83d365` — bidi-isolate
-- `web:624adfca6a962529` — bidi-isolate
-- `web:045ede436cff0fe1` — bidi-isolate
-- `web:1c528b5b00db717f` — bidi-isolate
-- `web:76e2fbdd0af19a6b` — bidi-isolate
-- `web:89ff0ce41685e2e8` — bidi-isolate
-- `web:fded5ecafb4a8e2c` — bidi-isolate
-- `web:81166a3a6d78cf1e` — bidi-isolate
-- `web:8b47a54db7cec7b7` — bidi-isolate
-- `web:bc4bdc80662d1fb0` — bidi-isolate
-- `web:58eacccf4f9beae1` — bidi-isolate
-- `web:aaa7548f8f1caed4` — bidi-isolate
-- `web:eda6494582f84615` — bidi-isolate
+- ملاحظات الفاحص: 0
 
 ## طريقة التشغيل والفحص على هذا الجهاز
 
