@@ -48,6 +48,7 @@ function localizedFormatters(locale: string | undefined, timeZone: string | unde
     month: "long",
     year: "numeric",
     calendar,
+    numberingSystem: "latn",
     timeZone,
   });
   const monthDropdown = new Intl.DateTimeFormat(locale, { month: "short", calendar, timeZone });

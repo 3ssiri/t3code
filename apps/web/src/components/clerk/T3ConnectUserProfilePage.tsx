@@ -43,7 +43,7 @@ function linkedAtLabel(
   return Number.isNaN(linkedAt.getTime())
     ? resolve(msg("Link date unavailable"))
     : resolve(
-        msg`Linked ${{ date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(linkedAt) }}`,
+        msg`Linked ${{ date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", numberingSystem: "latn" }).format(linkedAt) }}`,
       );
 }
 

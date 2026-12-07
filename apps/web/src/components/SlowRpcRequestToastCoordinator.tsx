@@ -24,10 +24,10 @@ function describeSlowRequests(requests: ReadonlyArray<SlowRpcAckRequest>): strin
 }
 
 function formatStartedAt(startedAt: string, timestampFormat: TimestampFormat): string {
-  return new Date(startedAt).toLocaleTimeString(
-    undefined,
-    timestampFormat === "locale" ? undefined : { hour12: timestampFormat === "12-hour" },
-  );
+  return new Date(startedAt).toLocaleTimeString(undefined, {
+    numberingSystem: "latn",
+    ...(timestampFormat === "locale" ? {} : { hour12: timestampFormat === "12-hour" }),
+  });
 }
 
 function SlowRequestDetails({ requests }: { requests: ReadonlyArray<SlowRpcAckRequest> }) {

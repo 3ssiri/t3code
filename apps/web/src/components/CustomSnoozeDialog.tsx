@@ -154,6 +154,7 @@ function CustomSnoozeDialog() {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
+                            numberingSystem: "latn",
                           })}
                           <CalendarIcon className="size-4 text-muted-foreground" />
                         </PopoverTrigger>

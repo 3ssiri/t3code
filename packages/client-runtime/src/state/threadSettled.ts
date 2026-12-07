@@ -232,7 +232,11 @@ export interface SnoozePresetOptions {
 // toLocaleTimeString builds a new ICU formatter per call, which is slow on Hermes.
 let timeOfDayFormat: Intl.DateTimeFormat | undefined;
 function snoozeTimeOfDayLabel(date: Date): string {
-  timeOfDayFormat ??= new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+  timeOfDayFormat ??= new Intl.DateTimeFormat(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+    numberingSystem: "latn",
+  });
   return timeOfDayFormat.format(date);
 }
 

@@ -20,7 +20,10 @@ export function formatArchiveModifiedDate(
   const wallClock = !modified.endsWith("Z");
   const date = new Date(wallClock ? `${modified}Z` : modified);
   if (Number.isNaN(date.getTime())) return "-";
-  return date.toLocaleDateString(locales, wallClock ? { timeZone: "UTC" } : undefined);
+  return date.toLocaleDateString(locales, {
+    ...(wallClock ? { timeZone: "UTC" } : {}),
+    numberingSystem: "latn",
+  });
 }
 
 export interface ArchiveEntry {

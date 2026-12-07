@@ -11,6 +11,7 @@ function getTimestampFormatOptions(
   const baseOptions: Intl.DateTimeFormatOptions = {
     hour: "numeric",
     minute: "2-digit",
+    numberingSystem: "latn",
     ...(includeSeconds ? { second: "2-digit" } : {}),
   };
 
@@ -131,6 +132,7 @@ function getLongDateFormatter(locale: string): Intl.DateTimeFormat {
       day: "numeric",
       month: "long",
       year: "numeric",
+      numberingSystem: "latn",
       timeZone: "UTC",
     });
     longDateFormatterCache.set(locale, formatter);
@@ -175,10 +177,10 @@ export function formatChatTimestampTooltip(
 }
 
 export function formatFullTimestamp(isoDate: string, timestampFormat: TimestampFormat): string {
-  return new Date(isoDate).toLocaleString(
-    timestampLocale,
-    timestampFormat === "locale" ? undefined : { hour12: timestampFormat === "12-hour" },
-  );
+  return new Date(isoDate).toLocaleString(timestampLocale, {
+    numberingSystem: "latn",
+    ...(timestampFormat === "locale" ? {} : { hour12: timestampFormat === "12-hour" }),
+  });
 }
 
 export function formatShortTimestamp(
@@ -201,6 +203,7 @@ export function formatDateTimeTimestamp(isoDate: string, timestampFormat: Timest
     formatter = new Intl.DateTimeFormat(timestampLocale, {
       dateStyle: "medium",
       timeStyle: "short",
+      numberingSystem: "latn",
       timeZone: "UTC",
       ...(timestampFormat === "locale" ? {} : { hour12: timestampFormat === "12-hour" }),
     });
@@ -219,7 +222,11 @@ export function formatTimeOfDay(timeOfDay: string, timestampFormat: TimestampFor
   );
 }
 
-const numericDateOptions: Intl.DateTimeFormatOptions = { month: "numeric", day: "numeric" };
+const numericDateOptions: Intl.DateTimeFormatOptions = {
+  month: "numeric",
+  day: "numeric",
+  numberingSystem: "latn",
+};
 const numericDateWithYearOptions: Intl.DateTimeFormatOptions = {
   ...numericDateOptions,
   year: "numeric",

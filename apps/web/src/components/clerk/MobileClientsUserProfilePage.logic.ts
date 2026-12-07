@@ -54,6 +54,7 @@ export function mobileClientUpdatedAtLabel(
           date: new Intl.DateTimeFormat(locale, {
             dateStyle: "medium",
             timeStyle: "short",
+            numberingSystem: "latn",
             ...(timestampFormat === "locale" ? {} : { hour12: timestampFormat === "12-hour" }),
           }).format(date),
         }}`,
