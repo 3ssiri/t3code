@@ -21,5 +21,23 @@ export function resolveWebLocaleSelection(
   const keepEnglishRegion =
     language === DEFAULT_LOCALE && /^en(?:-|$)/i.test(browserLocales[0] ?? "");
   const formattingLocale = language === catalogLocale && !keepEnglishRegion ? language : undefined;
-  return { catalogLocale, formattingLocale };
+  return {
+    catalogLocale,
+    formattingLocale: withLatinDigits(
+      catalogLocale,
+      formattingLocale,
+      systemLocales.length > 0 ? systemLocales : browserLocales,
+    ),
+  };
+}
+
+// The Arabic UI keeps Western digits; Arabic locales otherwise default to Arabic-Indic ones.
+function withLatinDigits(
+  catalogLocale: string,
+  formattingLocale: string | undefined,
+  hostLocales: ReadonlyArray<string>,
+): string | undefined {
+  const locale = formattingLocale ?? (catalogLocale === "ar" ? hostLocales[0] : undefined);
+  if (!locale || !/^ar(?:-|$)/i.test(locale)) return formattingLocale;
+  return new Intl.Locale(locale, { numberingSystem: "latn" }).toString();
 }
