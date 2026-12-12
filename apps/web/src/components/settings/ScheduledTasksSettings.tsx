@@ -1553,8 +1553,10 @@ function ScheduledTaskDestination({
             className="w-full justify-between"
           >
             <MessageSquareIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="min-w-0 flex-1 truncate text-start" dir={textDirection(currentLabel)}>
-              {currentLabel}
+            <span className="flex min-w-0 flex-1">
+              <span className="truncate" dir={textDirection(currentLabel)}>
+                {currentLabel}
+              </span>
             </span>
             <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
           </ComboboxTrigger>
