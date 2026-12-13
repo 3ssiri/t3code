@@ -294,7 +294,7 @@ export function SidebarThreadGroup(props: {
         )}
       >
         <ChevronDownIcon
-          className={cn("size-3 shrink-0 text-icon-muted", collapsed && "-rotate-90")}
+          className={cn("size-3 shrink-0 text-icon-muted", collapsed && "-rotate-90 rtl:rotate-90")}
         />
         <span className="min-w-0 flex-1 truncate" dir={textDirection(group.name)}>
           {group.name}
