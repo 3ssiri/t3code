@@ -73,8 +73,8 @@ https://github.com/pingdotgg/t3code/discussions/37962#discussioncomment-19719468
 
 ## آخر مزامنة
 
-- التاريخ: 2026-12-13
-- الهدف: `upstream/main` عند `abedeac9245e4bc9ef0f5fb6dc97a4936769145c`
+- التاريخ: 2026-12-14
+- الهدف: `upstream/main` عند `9e6570e3cd76d38a1913ec394acd54314e1073c9`
 - عدد المفاتيح الجديدة بلا ترجمة: 0
 - انتهت مهلة الرد في 2026-12-02.
 - ملاحظات الفاحص: 0
