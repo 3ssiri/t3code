@@ -113,20 +113,27 @@ export function ChatCanvas({
       const canvasBounds = element.getBoundingClientRect();
       const findBarBounds = findBar?.getBoundingClientRect();
       const styles = getComputedStyle(probe);
+      // Canvas layout runs from the inline start; RTL measures from the right edge.
+      const rtl = getComputedStyle(element).direction === "rtl";
+      const inlineOffset = (x: number) => (rtl ? canvasBounds.right - x : x - canvasBounds.left);
       store.getState().setMeasurements(
         {
           findBar:
             detailsCardTopInset > 0
               ? {
-                  left: findBarBounds ? findBarBounds.left - canvasBounds.left : 0,
-                  right: findBarBounds ? findBarBounds.right - canvasBounds.left : 0,
+                  left: findBarBounds
+                    ? inlineOffset(rtl ? findBarBounds.right : findBarBounds.left)
+                    : 0,
+                  right: findBarBounds
+                    ? inlineOffset(rtl ? findBarBounds.left : findBarBounds.right)
+                    : 0,
                   bottom: findBarBounds ? findBarBounds.bottom - canvasBounds.top : 0,
                 }
               : null,
           width,
           narrowestWidth: transitionWidths?.narrowestWidth ?? width,
           height: element.clientHeight,
-          padding: Number.parseFloat(styles.paddingLeft),
+          padding: Number.parseFloat(styles.paddingInlineStart),
           maxChatWidth: Number.parseFloat(styles.width),
           maxHtmlPreviewWidth: Number.parseFloat(getComputedStyle(htmlPreviewProbe).width),
           minChatWidth: Number.parseFloat(styles.minWidth),
