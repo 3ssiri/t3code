@@ -19,6 +19,8 @@ jobs:
     if: github.repository == '3ssiri/t3code'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      artifact: arabic-frontend-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.short_sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -60,3 +62,51 @@ jobs:
           include-hidden-files: true
           retention-days: 30
           if-no-files-found: error
+
+  publish:
+    name: Publish Arabic frontend release
+    needs: build
+    if: github.repository == '3ssiri/t3code' && github.ref == 'refs/heads/arabic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: arabic-frontend-latest
+      ASSET: t3code-arabic-frontend.zip
+      ARTIFACT: ${{ needs.build.outputs.artifact }}
+    steps:
+      - name: Download web dist artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: dist
+
+      # One fixed tag and asset name, so the download link in the guide never changes.
+      - name: Publish rolling release
+        run: |
+          test -f dist/index.html
+          (cd dist && zip -qr "$RUNNER_TEMP/$ASSET" .)
+          notes="$RUNNER_TEMP/notes.md"
+          cat > "$notes" <<NOTES
+          أحدث نسخة من الواجهة العربية لتطبيق T3 Code، تُحدَّث تلقائيًا مع كل تحديث لفرع \`arabic\`.
+
+          | البند | القيمة |
+          |---|---|
+          | الحزمة | \`$ARTIFACT\` |
+          | الالتزام | \`${GITHUB_SHA::7}\` |
+
+          **التثبيت:** حمّل \`$ASSET\` وفك ضغطه في مجلد دائم، ثم في التطبيق الرسمي افتح \`View → Use Custom Frontend\` واختر المجلد الذي يحتوي على \`index.html\`. التفاصيل في [دليل الاستخدام](https://github.com/3ssiri/t3code/blob/arabic/docs/arabic/README.md).
+
+          نسخة مجتمعية غير رسمية، ولا يتبنّاها فريق المشروع الأصلي.
+          NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+            gh release upload "$TAG" "$RUNNER_TEMP/$ASSET" --clobber
+            gh release edit "$TAG" --notes-file "$notes" --latest
+          else
+            gh release create "$TAG" "$RUNNER_TEMP/$ASSET" --target "$GITHUB_SHA" \
+              --title "الواجهة العربية — أحدث نسخة" --notes-file "$notes" --latest
+          fi
