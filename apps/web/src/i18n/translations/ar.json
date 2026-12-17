@@ -55,10 +55,12 @@
     ["organization"],
     "⁩ بأوامر تخطيط أشجار العمل للمشروع."
   ],
-  "7f077a6f7a5a8548": [
-    "جهّز السياق أثناء عمل الوكيل مع ⁨",
+  "b13dfb8a465528df": [
+    "Prepare context while the agent works with ",
     ["providers"],
-    "⁩. في اختبارات Codex انخفضت فترات التوقف من 7–8 ثوانٍ إلى نحو 20 مللي ثانية. يتطلب Codex الإصدار الثاني من ضغط السياق عن بُعد، ويطبّق التغييرات في الجولة التالية."
+    ". For ",
+    ["openCode"],
+    ", changes apply the next time T3 Code starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
   ],
   "5d32a2f2dc3fa825": "استخدم الافتراضي",
   "9166fb07e13f1ba7": "عند عودتك",
@@ -3929,7 +3931,16 @@
   "fa8574804caba656": ["في وضع السكون عند الخطوة ⁨", ["step"], "⁩"],
   "2f83677044ff3a39": ["في قائمة انتظار ⁨", ["pool"], "⁩"],
   "9857884318f5d36c": ["تشغّل ⁨", ["run"], "⁩"],
-  "b587ba15d20394a8": ["عدد عمليات التشغيل الجارية ⁨", ["count"], "⁩"],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " run under way"],
+        "other": [["count"], " runs under way"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "في الانتظار",
   "3f4c4394275ba960": ["تنتظر الخطوة ⁨", ["step"], "⁩"],
   "96e261ec462ae465": "اكتملت",
@@ -4688,6 +4699,8 @@
     "."
   ],
   "bea831d808c58a30": "فشل تحديث الخادم:",
+  "806f44c2bf6a1aa6": "T3 Code tools",
+  "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "تعذّر مزامنة بيانات البيئة.",
   "1f18ce565b54190e": [
     [
@@ -4846,6 +4859,9 @@
   "d6e16bc660376879": ["قيد التشغيل · ⁨", ["label"], "⁩"],
   "82aeb2358dc16045": ["بانتظار ⁨", ["groups"], "⁩"],
   "1bd9dfcadea4c554": ["جارٍ تشغيل ⁨", ["groups"], "⁩"],
+  "4b4347a583a51a97": "Needs you",
+  "2b33fbdee40824e8": "Needs you",
+  "94d9357656f20c22": ["Waiting on you · ", ["tasks"]],
   "d0a56145cb89b208": "بانتظار وكيل فرعي",
   "b20c254fc4f4c948": "جارٍ تشغيل وكيل فرعي",
   "70e182db5b885c48": "بانتظار أمر",
@@ -4914,6 +4930,7 @@
     ]
   ],
   "a413c99814db28ad": "الموافقة على خطافات الدفع",
+  "c28f422543af48ca": "Always allow in this project",
   "a27e1df3756e7612": "هل تريد تشغيل خطافات الدفع لهذا المستودع؟",
   "cd0fd292769f4198": "ملف الخطاف",
   "86fd5e56fce46f08": "خطاف محدد في إعدادات Git",
@@ -5286,11 +5303,19 @@
   "9993eae2878cea04": "جارٍ ضغط السياق",
   "652d49a870f94e28": ["تم ضغط السياق: ⁨", ["before"], "⁩ ← ⁨", ["after"], "⁩ توكن"],
   "16c02d4e869171fd": "تم ضغط السياق",
+  "5ef0f0c490befdec": ["Declined · ", ["label"]],
+  "dd7a0e610bf902ea": ["Stopped · ", ["label"]],
+  "9853fc48123a72bc": ["Failed · ", ["label"]],
   "72161971be7a78f6": "جارٍ تشغيل أمر",
   "0ab0a23e9ef2d537": "فشل الأمر",
   "f1a5c9265c6696b0": "رُفض الأمر",
   "0e2fac3a29f00795": "تم إيقاف الأمر",
   "88a050751d858e0e": "تم تشغيل الأمر",
+  "07376fb60aafbb40": ["Declined · ", ["path"]],
+  "fab434b13ad60559": ["Stopped · ", ["path"]],
+  "ab679a5ba95bf9b2": ["Failed to create ", ["label"]],
+  "ff98175d9ea0ed3b": ["Failed to edit ", ["label"]],
+  "2c35be7a859941f0": ["Creating ", ["label"]],
   "c86bded629290a45": [
     [
       "count",
@@ -5406,7 +5431,6 @@
     ]
   ],
   "55be5bf2ac6ed38e": ["⁨", ["first"], "⁩ و⁨", ["second"], "⁩"],
-  "b3b574a4fc90cc14": ["⁨", ["items"], "⁩، و⁨", ["last"], "⁩"],
   "645318050ff9cf71": "تفكير",
   "fa44b4c161a9e427": ["تفكير (×⁨", ["count"], "⁩)"],
   "db156f54150910d9": [
@@ -9502,7 +9526,6 @@
   "109d9b2e249f0b3b": "تعذّر تحديث بعض المحادثات",
   "44ef83b3044fe629": "تعذّر تحديث مجموعة المحادثات",
   "69b4919df47f81df": "تحقق من الاتصال وحاول مجددًا.",
-  "e383e5fef833243b": "أعد تسمية المجموعة",
   "016a8894ec3445da": "ألغِ تجميع المحادثات",
   "3f6d72fd4277b411": "أضف إلى مجموعة",
   "1d712cbfb1c36bc6": "اسم المجموعة",
@@ -10243,6 +10266,8 @@
   "455a49ba1fb24aef": "طرفية جديدة",
   "cbbd08753f9cc234": ["أغلق الطرفية (⁨", ["shortcut"], "⁩)"],
   "c058cbab7f260701": "أغلق الطرفية",
+  "f438fadd0a448d3c": ["Hide Terminal (", ["shortcut"], ")"],
+  "e78f574e0e98f656": "Hide Terminal",
   "9b1326a11cfe3308": "لا توجد جلسات طرفية لهذه المحادثة بعد.",
   "f49a87f1d9610d58": "يعمل عند بدء محادثة في شجرة عمل وعند استعادة مجلدها",
   "98afc858aabb8604": "يعمل عند إزالة شجرة عمل المحادثة",
@@ -10746,7 +10771,6 @@
   "8df2dbefb38f01e9": "لم يتم حفظ الإعداد",
   "98fbae839ccbf26f": ["تعذّر الحفظ على ⁨", ["label"], "⁩: ⁨", ["error"], "⁩"],
   "b17960a16cc445b4": "فشل الحفظ. حاول إعادة الاتصال ثم الحفظ مجددًا.",
-  "917a4fde1c0f4874": "حدّث الخوادم الأقدم لحفظ هذا الإعداد.",
   "80d6f348b2263cd0": "تم حفظ الإعداد على بعض البيئات",
   "e75521c17d51ef09": ["تم الحفظ على ⁨", ["environments"], "⁩."],
   "5ddd22b70b76ed3e": "افتح في اللوحة الجانبية",
@@ -11282,12 +11306,14 @@
   "a296bc3c238859b9": "أمر",
   "b6ef047cb7b6c0dd": "مراقب",
   "c3395b0598ed5d35": "مهمة في الخلفية",
+  "9aea90dd2673afd1": "Resize command output",
   "87d9fff2bd603dde": "أمر",
   "014fa4b777e09303": "في الانتظار",
   "d3287679a6193a80": "قيد التشغيل",
   "2188eee8f81b0f51": "افتح الوكيل الفرعي",
   "b90e87f4b7125237": "التفاصيل",
-  "16dc67f5429d8bae": "العمل في الخلفية",
+  "d95c0ec500affcbd": "Hide",
+  "a3a757da09429992": "Background work",
   "cd4d7b3556bc9fdf": "لم يكتمل نسخ الصورة التي لصقتها. الصقها مجددًا بعد لحظة.",
   "3a630343c380cc91": "لا يمكن إضافة مخرجات الطرفية إلى إجابة سؤال.",
   "f18898795b277134": "أجب عن السؤال أو تجاهله أولًا، ثم أضفه إلى المحادثة.",
@@ -12018,8 +12044,6 @@
   "06eaa31e4413f4f0": "افتح المحادثة الأم",
   "54667f9a590bed16": "حمّل الجولات السابقة",
   "95e434270986b514": "جارٍ تحميل الجولات السابقة…",
-  "d4f75b155683fe16": "جارٍ تحميل الجولات المتخطاة…",
-  "d97ed11658559960": "حمّل الجولات المتخطاة",
   "c8b554791f39f200": ["⁨", ["title"], "⁩ ⁨", ["before"], "⁩ ← ⁨", ["after"], "⁩ توكن"],
   "be8f34b3eb795bd9": "تعذّر تحميل العمل. انقر لإعادة المحاولة.",
   "af6bc7ae73374c91": "جارٍ تحميل سجل العمل",
@@ -12358,6 +12382,7 @@
   "aae1e87a3919b642": "قد تكون الذاكرة غير كافية. الإيقاف القسري ينهي عملياته.",
   "e9d48e7c2bae2f68": "جارٍ الإيقاف القسري...",
   "b9a547b1936fb658": "أوقف قسرًا",
+  "b1ce6149856a7fd3": "Waiting on you",
   "3ec95125ff90f5aa": [
     "في الانتظار · ",
     {
@@ -12480,7 +12505,6 @@
       }
     ]
   ],
-  "84abaaf04253aea5": "ينتظر العمل توفر معالج أو القرص، فيعمل الوكلاء ببطء.",
   "74e11fa4858279e7": "الذاكرة",
   "1c528b5b00db717f": ["المتاح ⁨", ["available"], "⁩"],
   "2a38ecc77815d9a8": "يظل الوكلاء في الانتظار بينما يحرّر النظام مساحة من الذاكرة.",
@@ -13327,7 +13351,7 @@
   "782f53e41d8cb118": "وصول كامل",
   "6420d1b544e25bc0": "يسمح بالأوامر والتعديلات دون استئذان.",
   "f3e628efe079a3fc": ["تقصر ⁨", ["organization"], "⁩ المحادثات على ⁨", ["mode"], "⁩."],
-  "cbe29abb29b7b6e7": "البيئة وشجرة العمل",
+  "d7cb45af5c78b157": "Local checkout or worktree",
   "4a5b2fa42b4f00e5": "الفرع وطلب السحب",
   "aa3c0b142e86e0b7": "التغييرات",
   "89b47ad6c14843e3": "الخوادم",
@@ -13336,6 +13360,8 @@
   "8adb8d5bf0dd8021": "حمل الحاسوب",
   "65ffeb57c792abf4": "السلالة والمحادثات الجانبية",
   "be81ceabbb653b72": ["جارٍ تعديل ⁨", ["label"], "⁩"],
+  "0f8f5455c3cd666f": ["Created ", ["label"]],
+  "e33b2780c2056117": ["Edited ", ["label"]],
   "42f51f3ddf0d05fa": ["جارٍ البحث في الويب عن ⁨", ["label"], "⁩"],
   "d5e49858274cf431": ["جارٍ البحث عن ⁨", ["label"], "⁩"],
   "d68b45e475008816": ["⁨", ["text"], "⁩ المزيد في المحادثة."],
@@ -14391,6 +14417,7 @@
   "56d3f4a265db57b9": "جارٍ التحديث…",
   "17b6d4a362afabc4": "حدّث الملفات",
   "3e7ac644de5ef747": "ابحث في الملفات",
+  "fa7de5b27d4622aa": "Open in new tab",
   "c505637f45050dc1": "افتح المعاينة",
   "9b06e8601b5b3727": "انسخ الإشارة",
   "b0e67819483ba238": "تعذّر نسخ الإشارة",
@@ -15849,6 +15876,12 @@
       }
     }
   ],
+  "8ee720af9d54a762": "Preview unavailable",
+  "21143872c444ccc5": "Could not load artifacts",
+  "8a1f9bbe21d7c3c8": "Previous",
+  "5eb8c8980296dbfb": "Next",
+  "c317fa79a76d4963": "Source",
+  "552a619e54d5a384": "No artifacts for this revision",
   "92bb23bf0e906311": ["هذا الفرع متأخر عن ⁨", ["baseBranch"], "⁩."],
   "03183bdbc98d63e5": [
     [
@@ -16299,6 +16332,7 @@
   "024ec064a9f0b185": "الدليل",
   "74e3163daa24f352": "الخط الزمني",
   "260d3f90ee2189e8": "الكود",
+  "fbbc0fcfaa7c13a2": "Artifacts",
   "2b93a48530141456": "تعذّر نسخ أمر الانتقال",
   "3024842038c65a19": [
     "واجهة الحافظة البرمجية غير متاحة أثناء نسخ مرجع ",
@@ -17863,6 +17897,7 @@
   "7b11edc242a29002": "قيد المراجعة",
   "5fdab46eb9ca236f": "من إنشائي",
   "bfe64d19a9ab2aa8": "جاهزية الدمج",
+  "414c9ade40857df8": "Number",
   "b6edb2d330721604": "بانتظاري",
   "331f9006b4859f9c": "يُعرض الأحدث",
   "982b7558f3bba684": "يُعرض الأقدم",
@@ -18047,6 +18082,11 @@
     ]
   ],
   "095a31bac63ac346": "تعذّر تحديث طلب سحب المحادثة",
+  "9ac86d9a92dfda2c": "current",
+  "bbfee7d6375fc94b": [["position"], " of ", ["count"]],
+  "f52752fa2ecef485": "Current",
+  "1def7da6605df6de": "Recent threads",
+  "8e36744e6d4d7f62": "Release to open",
   "8ea93270a64cab1d": "ابحث في محتويات المشروع…",
   "3a69e037cacc240b": ["ابحث في محتويات الملفات في ⁨", ["project"], "⁩"],
   "add8167a1410648f": "طابق حالة الأحرف",
@@ -20042,6 +20082,8 @@
   "2f33fd4ba878579a": "قائمة الانتظار: أرسل أول رسالة فيها",
   "f86dc7ceaa1160a9": "قائمة الانتظار: عدّل آخر رسالة فيها",
   "7becdc6f3255bcdb": "الشريط الجانبي: بدّل",
+  "a18ad75272919742": "Recent Threads: Next",
+  "ce5ca2a15e248983": "Recent Threads: Previous",
   "1f7a97cb2d7aeefd": "التنقل: ارجع",
   "c772c85d5f2f8eea": "التنقل: تقدّم",
   "4cedf35251137750": "الطرفية: بدّل",
@@ -20092,6 +20134,9 @@
   "7e162f5e585f704e": "المحادثة: أوقف",
   "fc6b079f314157b8": "المحادثة: السابقة",
   "1c49865d3474a6fc": "المحادثة: التالية",
+  "b81f5fc9003057ee": "Thread: Previous Turn",
+  "173fd40dfa216f55": "Thread: Next Turn",
+  "30d79ff11cedf981": "Thread: Toggle Read/Unread",
   "f3d8f81de0f3f663": "المحادثة: أنجِز",
   "81af34b9e2bb4ed7": "المحادثة: ثبّت",
   "8298dd9ebe225f36": "المحادثة: أعد توليد العنوان",
@@ -20173,6 +20218,9 @@
   "5e44213d3518a6cd": "تجريبي مجموعة محادثات مرتبطة الشريط الجانبي حواسيب أضف إلى مجموعة انقل إلى مجموعة تنظيم حسب الموضوع مشاريع تفرعات وكلاء فرعيون",
   "d15c3375b72fa1de": "اعرض محادثات المجلد على سطرين. يظهر العنوان أولًا، ثم العناصر التي وضعتها على بطاقة المحادثة في الشريط الجانبي من إعدادات «المظهر».",
   "6601877529f4e924": "صفوف المجلد بسطرين",
+  "ce10c93218c1a0df": "Tint a thread group and its threads with the group's icon color.",
+  "76d55f86413808ad": "Group color background",
+  "0fe6e693462795bc": "beta thread group tint colour background highlight sidebar",
   "53d1365efb943e75": "شارك محادثة مع ضيف يشاهدها مباشرة في متصفح ويرسل رسائل توافق عليها. لاستخدام روابط الضيوف، سجّل الدخول إلى خدمة T3 Connect.",
   "8d64869059ad6f90": "روابط الضيوف",
   "1c1929d5704758d3": "البيئات المرتبطة",
@@ -20975,7 +21023,8 @@
   "0cd1d572e8d4d0de": "وسائط CLI إضافية يتم تمريرها إلى pi --mode rpc عند بدء الجلسة.",
   "5de5b5e2925cbf52": "يقتصر على مستودع أو مشروع أو مساحة عمل واحدة. أنشئه من إعدادات Bitbucket الخاصة بذلك العنصر.",
   "9e5b039959e38eb3": "باستخدام رمز API المميز بدلًا من رمز الوصول.",
-  "cdeb60d92a16086a": "يصل إلى كل مستودع يصل إليه حساب Atlassian الخاص بك. امنحه إذن القراءة والكتابة على المستودعات وطلبات السحب، إضافة إلى read:user:bitbucket، وكذلك read:workspace:bitbucket.",
+  "6a1b4100eb1d93cb": "Reaches every repository your Atlassian account can.",
+  "f747f15315fb3022": "Create an API token",
   "733db4a56e82c7a4": "رمز git.cafe المميز، يُستخدم قبل CAFE_TOKEN وقبل تسجيل دخول cafe، ليعمل GitCafe دون الحاجة إلى تسجيل دخول CLI.",
   "cac6fd72a138de86": "مثل --chrome",
   "517b443f80c8d58e": "مثل 300000",
@@ -21846,6 +21895,8 @@
   "b885cead8901c361": "عنوان النافذة لقارئ الشاشة",
   "6e01051c277edcf0": "بث الرد",
   "bcc780e6b128c078": "التحقق من تحديثات المزوّدين",
+  "43ce31475247915b": "Automatically update provider CLIs",
+  "f1dda22dd1fee9bf": "Install newer provider CLIs when no agent is working. Needs provider update checks; pinned or manually installed CLIs are left alone.",
   "57f49234792f5ab8": "متابعة المحادثات بعد إعادة التشغيل",
   "786cf46a0c226dc5": "النشاط في الخلفية",
   "ed2b58aa84b4ca1c": "إبقاء الحاسوب مستيقظًا أثناء عمل الوكلاء",
@@ -23465,7 +23516,10 @@
   "c8d5543577ecec87": "أعد تعليمات عنوان المحادثة إلى الافتراضي",
   "4a1a459e284d0d3e": "اجعل العناوين من بضع كلمات. ابدأ بالموضوع الرئيسي.",
   "66029954dc3532cb": "خوادم MCP",
-  "c5f83d20a9dc96d6": "تسري إعدادات خوادم MCP على البيئة كلها. اختر «كل المشاريع» لتعديلها.",
+  "1ed037385c0ab77b": "This project's servers",
+  "c05d6d0dace18dc4": "Only agents working in this project get these.",
+  "a9a28873cfcc18bd": "These servers apply to the whole environment. Select All projects to change them.",
+  "87fb3f6be3f8e816": ["Revoke approval for ", ["tool"]],
   "f0636125267e255b": ["تعذّر تسجيل الخروج من الخادم ⁨", ["server"], "⁩"],
   "7f29049c25857579": ["تم تسجيل الخروج من الخادم ⁨", ["server"], "⁩"],
   "50c4ca8304c74866": ["تعذّر إزالة الخادم ⁨", ["server"], "⁩"],
@@ -23505,8 +23559,10 @@
   "56f2dbd498ad43c7": "تعذّر الوصول إلى الخادم للتحقق من حاجته إلى تسجيل الدخول.",
   "6e26e63dc5feafca": "يستخدم الترويسات",
   "f32721eb9465ffc3": "يستخدم الترويسات المحددة هنا. يمكن لكل وكيل استخدام الخادم.",
+  "2c61b7165fa9c4bb": "Uses the headers set here. Every agent in this project gets it.",
   "599789f783e8fee1": "بلا تسجيل دخول",
   "9eac33b5dfe37339": "لا يتطلب تسجيل الدخول. يمكن لكل وكيل استخدام الخادم.",
+  "c81395b5770debd2": "Needs no sign-in. Every agent in this project gets it.",
   "df44fd2648fe2216": "يعمل على هذا الحاسوب، ويشغّله الوكلاء بأنفسهم.",
   "9707bea3eb79cb1a": "يستخدم HTTP غير مشفّر للاتصال بحاسوب آخر. لن يرسل T3 Code بيانات تسجيل الدخول إلى الخادم.",
   "87f474254f5564fe": "معطّل في الإعدادات.",
@@ -23637,6 +23693,7 @@
   "635dac88b4f0e978": ["ألغِ تنزيل ⁨", ["name"], "⁩"],
   "0387aace40c65bee": ["أوقف استخدام ملفك ⁨", ["name"], "⁩؛ يبقى الملف على القرص"],
   "d810ec7c6078968a": ["احذف ⁨", ["name"], "⁩"],
+  "929573e3cfc82ae9": "Only one model can be downloaded or changed at a time. Wait for the current one to finish, then try again.",
   "07eef13e9bd59a25": "أضف كلمات مفصولة بفواصل",
   "79bd76f73cb78738": ["أضف كلمة أو عبارة إلى ⁨", ["label"], "⁩"],
   "77c7740b0f77268b": ["اسم بديل للمصطلح ⁨", ["term"], "⁩"],
@@ -24248,11 +24305,14 @@
   "c153f5c952ec25fd": ["تحتاج ⁨", ["count"], "⁩ من الحواسيب إلى انتباه"],
   "dbf65348c52b51c2": ["ذاكرة ⁨", ["count"], "⁩ من الحواسيب شبه ممتلئة"],
   "a7bebb258ce00a08": ["أوشكت مساحة القرص على النفاد في ⁨", ["count"], "⁩ من الحواسيب"],
+  "5941295d99a5750d": [["count"], " machines have disk I/O waits"],
   "363c45212a7c270b": ["⁨", ["count"], "⁩ من الحواسيب مثقلة"],
   "a5f1381358ff85c4": "الذاكرة شبه ممتلئة",
   "17cd422cc04c96ad": ["ذاكرة ⁨", ["name"], "⁩ شبه ممتلئة"],
   "73c1c19ec2b2398d": "أوشكت مساحة القرص على النفاد",
   "ac73cf5a2fe2e009": ["أوشكت مساحة القرص في الحاسوب ⁨", ["name"], "⁩ على النفاد"],
+  "761dcc4ab9495a43": "Disk I/O waits",
+  "7a223883fd320bba": ["Disk I/O waits on ", ["name"]],
   "d931ea4a823c5243": "الحاسوب مثقل",
   "20de429f218cecde": ["الحاسوب ⁨", ["name"], "⁩ مثقل"],
   "cc68f10e6c5a1150": "يظل الوكلاء في الانتظار بينما يحرّر النظام مساحة من الذاكرة، وقد يتوقفون عن الاستجابة. يساعد إيقاف الوكيل الأكثر استهلاكًا للذاكرة بقية الوكلاء.",
@@ -24262,8 +24322,8 @@
     ["free"],
     "⁩ في موقع تخزين بيانات T3 Code وأشجار عمله. يفشل الوكلاء عند امتلاء المساحة. أزل أشجار العمل التي لم تعد تحتاج إليها."
   ],
-  "79c1175191d93fb9": "ينتظر العمل توفر معالج معظم الوقت، فيتباطأ عمل الوكلاء وبناء البرامج.",
-  "a6932d527b6e3772": "ينتظر العمل عمليات القراءة والكتابة على القرص معظم الوقت، فيعمل الوكلاء ببطء.",
+  "a2ef71d438eccb33": "Some tasks are waiting for a free CPU.",
+  "17fa2f20e4ca5c3f": "Some tasks are waiting for disk reads or writes.",
   "3bcac46e6636e88c": [
     [
       "count",
@@ -24295,7 +24355,6 @@
   "dd34a9899eea60c4": "أنجِز المجموعة",
   "1a6b9a352e22522d": "أيقظ المجموعة",
   "4f6d4b853f5e7adc": "أجّل المجموعة",
-  "9061c9db0c7c9863": "أعد تسمية المجموعة",
   "67f766e89d72d0c8": "ألغِ تجميع المحادثات",
   "fff4e0dabbb7668d": "محادثة جديدة في المجموعة",
   "3054a3b9fe618eeb": ["في المجموعة ⁨", ["name"], "⁩"],
@@ -24373,7 +24432,6 @@
       }
     ]
   ],
-  "4eee0e126aaba815": "تجاهل إشعار الاستيقاظ",
   "2e39e8c8279662d7": "أيقظ المحادثة الآن",
   "a8f30f631e2b010e": "بانتظار المزامنة مع بيئتها",
   "374dac09151d4578": "معلّق",
@@ -24395,7 +24453,6 @@
   "b0b811c800c8af57": "ألغِ تثبيت المحادثة",
   "4851fe12e61ec84b": "تجاهل إشعار الاستيقاظ",
   "4fca00950ff1db87": "جارٍ إعادة توليد العنوان",
-  "6bf3499c98fc67f2": "مستيقظة",
   "467c8192b9726ba6": "ألغِ إنجاز المحادثة",
   "9e8470dfcf1004d6": "أنجِز المحادثة",
   "a50ebf873ed7e8af": [
@@ -25065,40 +25122,41 @@
   "82f94ffdb2c10992": "هل تريد استخدام رصيد تجديد؟",
   "2ddc8e12899a5f25": "استخدم الرصيد",
   "41f3328940bf1211": ["الحساب ⁨", ["initials"], "⁩"],
+  "21fbd82ecb2862c7": "Plan",
+  "542b6cc324265cb6": "Via",
   "b542cf2e60ab1a0a": "المتبقي",
-  "b6ce3d3b43671157": "الحساب",
-  "b3f11f03195b5d6b": "أسبوعي",
-  "9cdef6d684681d39": "شهري",
-  "bc16681dd895f297": ["⁨", ["ready"], "⁩ من ⁨", ["total"], "⁩ جاهزة الآن"],
-  "1d3c43da6f19c73b": "يلزم التحديث",
-  "e3850871b1b234e2": "قراءة غير مكتملة",
-  "fc18083961f52b71": "بعض النماذج متاحة",
-  "2b6ecc8373491465": ["بلغ حد ⁨", ["limit"], "⁩"],
-  "9977241166f6d901": "جاهز الآن",
-  "8d5e528dbc9f8bd6": ["⁨", ["percent"], "⁩% مقفل"],
-  "6fbe3421e2527dd8": "وقت التجديد غير معروف",
-  "c869bd16674a6906": ["⁨", ["ready"], "⁩ جاهزة · ⁨", ["blocked"], "⁩ محجوبة"],
-  "c56ece1ac6850be6": ["⁨", ["current"], "⁩ من ⁨", ["accounts"], "⁩ تُبلغ"],
-  "ee67c737bd70c2ea": ["⁨", ["ready"], "⁩/⁨", ["accounts"], "⁩ جاهزة"],
-  "c89b3fb569acc63f": ["⁨", ["current"], "⁩ من ⁨", ["accounts"], "⁩ محدّثة"],
-  "d6139ba34dc6f626": ["⁨", ["percent"], "⁩% متاح"],
-  "ccef55b7b4072319": ["⁨", ["amount"], "⁩ من ⁨", ["capacity"], "⁩ بما يعادل خطة ⁨", ["plan"], "⁩"],
-  "de16fd676666f667": ["⁨", ["amount"], "⁩× حساب كامل"],
-  "306dd5e42c1a131d": "مرجّح حسب الخطة",
-  "3072c40642c7d8b0": ["⁨", ["current"], "⁩/⁨", ["accounts"], "⁩ محدّثة"],
-  "97c571f70aed6998": "آخر إبلاغ",
-  "0f0acb687c7477c6": ["يُفتح ⁨", ["time"], "⁩"],
-  "5fa0a44d11531c75": "وقت الفتح غير معروف",
-  "4bf6211e5871f29b": ["يُعاد ملؤه ⁨", ["time"], "⁩"],
-  "bb6aa9672acc773d": "التجديد أبطأ من المعتاد",
-  "864a3c4e018e6a72": "منخفض",
-  "ee52e0a89639448b": "فوق الوتيرة",
-  "5cbeab7bc06cd98b": "يُفتح",
-  "8f9fffc1bb483d73": ["⁨", ["count"], "⁩ حواسيب"],
-  "194095a54a185d97": ["الأحدث من ⁨", ["machine"], "⁩"],
-  "70fa821e7d835c51": "أرصدة التجديد",
+  "d842db45f35ec58e": "Resets",
+  "e686e0ac1986b577": "Even pace",
+  "9915572f1f5d2fac": [["timeLeft"], "% left by now"],
+  "1c882890d60a10ff": "Restores",
+  "978ddc74c8ebe025": ["+", ["percent"], "% of pool"],
+  "1d276746d73a51bd": "Using reset credit…",
+  "06ec0d8964fa64d8": [["name"], ": ", ["remaining"], "% left"],
+  "a8a79aa2f38c0d46": "Segment",
   "6bbf019322d4310a": "حد $0",
   "809a44f7d19a7a67": "أدر الاستخدام",
+  "a00e74aaa421c524": "left",
+  "79dc57b3b1a40f91": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        "↻ +",
+        {
+          "i": 2,
+          "v": "v"
+        },
+        "%"
+      ]
+    },
+    " ",
+    "in ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
+  "8bd6f07136317c8f": "No provider on the selected environments reports subscription limits.",
   "2bebb2c9c65ced7b": "يتعذّر على T3 Code عرض حدود الاستخدام لاتصالات ChatGPT. اعرض استخدامك في ChatGPT أو سجّل الدخول بحساب اشتراك Codex CLI لعرض الحدود هنا.",
   "d57eef71f53204b9": "التكلفة",
   "794c799ae95f95cd": "بلا سعر",
@@ -25145,6 +25203,7 @@
   "956bbf714c7aa12a": "حدّث الاستخدام",
   "d2da9b34a4ad54f6": "اتصل ببيئة لعرض الحدود.",
   "7c77c69eb7aa0d05": "اتصل ببيئة لعرض الاستخدام.",
+  "748868c96e771b99": "Select an environment to see limits.",
   "9f69134e21a5865e": "اختر بيئة لعرض الاستخدام.",
   "451292eabe8e5d5a": ["⁨", ["environment"], "⁩: ⁨", ["error"], "⁩"],
   "fb8d1b27c581abb5": [
@@ -26138,6 +26197,9 @@
   "dad537d19fd2b20d": ["المتاح ⁨", ["free"], "⁩ من ⁨", ["total"], "⁩"],
   "5e392fe6184a9cfd": ["المستخدم ⁨", ["percent"], "⁩%"],
   "41301931ddd142c7": ["المستخدم ⁨", ["used"], "⁩ من ⁨", ["total"], "⁩، والمتاح ⁨", ["free"], "⁩"],
+  "1e8399e4f616e26d": "Disk I/O",
+  "e8b1eff0331c7115": "High wait time",
+  "4c87b38125336ea7": "Elevated wait time",
   "8c4d63afc3ec27fc": "المساحة المتاحة على القرص قليلة",
   "efe351f7ec99eea8": "تعذّر قراءة هذا الرد.",
   "15dd6ee655517763": "تعذّر استئناف الكلام.",
@@ -26330,6 +26392,7 @@
   "c3a48b9bbe9004ae": "اعرض الحصة المستهلكة",
   "3c6389b97a0c96f7": "املأ أشرطة حدود الاستخدام من 0% إلى 100% حسب الاستهلاك بدلًا من إنقاص الحصة المتبقية.",
   "c63e9a5eafa16acb": "استخدام حدود أشرطة اتجاه مستهلك متبقي حصة نسبة مئوية",
+  "8df7cab528d61531": "used",
   "e0baa87d79ec7ed5": ["⁨", ["label"], "⁩: المستهلك ⁨", ["used"], "⁩%، ⁨", ["resetsIn"], "⁩"],
   "ce5c14971ba74aae": ["⁨", ["label"], "⁩: المستهلك ⁨", ["used"], "⁩%"],
   "cdf3d054142d3cdc": [
@@ -26353,6 +26416,7 @@
     "⁩%"
   ],
   "1ce8ed8a85af072d": ["المستهلك ⁨", ["used"], "⁩% · المتبقي من الفترة ⁨", ["timeLeft"], "⁩%"],
+  "aaece382549a115a": [["name"], ": ", ["used"], "% used"],
   "ca834f7ebabb9f37": [
     "⁨",
     ["label"],
@@ -26364,6 +26428,7 @@
   ],
   "39b83a62239554fc": "أعد اتجاه شريط حد الاستخدام إلى الافتراضي",
   "1d28859f957f9a4b": "المستهلك",
+  "4817dcff4ca87b3a": [["elapsed"], "% used by now"],
   "291741e84bb0c0fd": "غيّر حجم الصور المرفقة",
   "0385e3e3daecde0e": "صغّر الصور المرفقة بحيث لا يتجاوز أطول ضلع فيها 2000 بكسل. عطّل الخيار لإبقاء الأبعاد الأصلية حتى 10 MB؛ فبعض المزوّدين يرفضون الصور الكبيرة في المحادثات الطويلة. يُحفظ على هذا الجهاز.",
   "1665f300c7036112": "أعد تغيير حجم الصور المرفقة إلى الافتراضي",
@@ -26417,6 +26482,12 @@
   "a045b52b2f442f74": "تم نسخ SHA للإيداع",
   "04e228d8ab05eeb2": "تعذّر نسخ SHA للإيداع",
   "10f133661b6c6ca9": "انسخ الرابط: اللوحة الجانبية أو المحادثة",
+  "cb6e80b32c4159b4": "Queue",
+  "a49146194dd37d55": "Waits for the current turn to finish, then starts a new turn.",
+  "db00c929f2ff47c0": "Steer or start",
+  "8f978068b714399f": "Steers the current turn when it can take new input. Otherwise works like Queue, which starts a new turn when the thread is idle.",
+  "7434809c62781474": "Queued",
+  "bbf04c5214fca9bb": "Delivery",
   "0f383e3376d7de0b": ["جارٍ التحقق من الوصول إلى ⁨", ["target"], "⁩…"],
   "375a5129f8602c27": ["الاتصال بـ ⁨", ["target"], "⁩ معطّل في هذا التطبيق."],
   "99cddd640ca89e9f": "فعّله للربط دون رمز إقران.",
@@ -26448,20 +26519,7 @@
   "1d0c0c1419decff5": "ثبّت",
   "aefb74928bd5de6a": "أنجِز",
   "4412f47232ce48f8": "سلّم",
-  "079c938b15263152": [
-    [
-      "count",
-      "plural",
-      {
-        "zero": ["⁨", ["shown"], "⁩ محادثة بطلب سحب"],
-        "one": ["⁨", ["shown"], "⁩ محادثة بطلب سحب"],
-        "two": ["⁨", ["shown"], "⁩ محادثة بطلب سحب"],
-        "few": ["⁨", ["shown"], "⁩ محادثات بطلب سحب"],
-        "many": ["⁨", ["shown"], "⁩ محادثة بطلب سحب"],
-        "other": ["⁨", ["shown"], "⁩ محادثة بطلب سحب"]
-      }
-    ]
-  ],
+  "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
   "41c31c6ea26aba37": "نظّم",
   "cdba86ce40c29852": "سلّم",
   "1957ad8996a70911": [
@@ -26501,5 +26559,182 @@
   "50423d47fe8e463f": "لا تستطيع هذه النسخة تثبيت التحديثات. شغّل ملف AppImage مباشرة أو ثبّت حزمة .deb على Ubuntu أو Debian.",
   "c38ec1ad5100c82e": "يلزم تحديث يدوي",
   "bfd4ecb7c3b3287e": "افتح صفحة التنزيلات",
-  "f463760dbdf1e4fa": ["حدّث T3 Code إلى ⁨", ["version"], "⁩ يدويًا على هذا الحاسوب."]
+  "f463760dbdf1e4fa": ["حدّث T3 Code إلى ⁨", ["version"], "⁩ يدويًا على هذا الحاسوب."],
+  "280f5129804c69ed": [["label"], " (optional)"],
+  "025dcc42eb22e58a": "Open threads at your last message",
+  "3b2d9ef9d4799c03": "Opening threads",
+  "a4b4399b75cd2179": "Show your last message at the top with the reply below it, instead of jumping to the end.",
+  "1b8cfc667adcf52e": "Reset open threads at your last message to default",
+  "e49e4b1059a2797c": "scroll position anchor jump bottom end last message reply start reading",
+  "f2e105ed82b1ed6f": "Loading skipped items…",
+  "6b499328e2821246": "Load skipped items",
+  "8e13d7c081a05ceb": "Edit group",
+  "4ee6b4e9f9d6e111": "Change the group's name, icon, and color.",
+  "6e2bc642c17e5d14": "Remove icon",
+  "69d1141bccec3edb": "Edit group",
+  "59ca3b2b117d0f54": "Work",
+  "afbbef0baf3004c3": "Code",
+  "24d6ed67b6dcbe09": "Files",
+  "a3a314ba1c5a1eb1": "Status",
+  "ef680014dbe0b225": "Objects",
+  "09836b4f20f745f2": "Places",
+  "fa2be7d39b4fcad2": "Work and tech",
+  "a20c235845dc6f7e": "Ideas and status",
+  "f98a3eced4876b0c": "Fun and life",
+  "99787fcc8906b220": "Emoji",
+  "9f218771174cc38d": "Monogram",
+  "d181b3bad4079daa": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " T3 feedback report"],
+        "other": ["Wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "e7c9da1231bedb7a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " T3 feedback report"],
+        "other": ["Tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "99d5c1ebf7b55fa5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote T3 feedback",
+        "declined": "Declined to write T3 feedback",
+        "failed": "Failed to write T3 feedback",
+        "inProgress": "Writing T3 feedback",
+        "other": "Writing T3 feedback",
+        "stopped": "Stopped writing T3 feedback"
+      }
+    ]
+  ],
+  "7691b8f075264bbf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched T3 tools ", ["count"], " time"],
+        "other": ["Searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8da6d26f2524bdc3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search T3 tools ", ["count"], " time"],
+        "other": ["Tried to search T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "0bbbf11cb77ddc50": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched T3 tools",
+        "declined": "Declined to search T3 tools",
+        "failed": "Failed to search T3 tools",
+        "inProgress": "Searching T3 tools",
+        "other": "Searching T3 tools",
+        "stopped": "Stopped searching T3 tools"
+      }
+    ]
+  ],
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Set a Home Screen widget ", ["count"], " time"],
+        "other": ["Set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["Tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listed Home Screen widgets ", ["count"], " time"],
+        "other": ["Listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["Tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["Deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["Tried to delete Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Home Screen widget",
+  "f50e3d0a2b067ba7": "Home Screen widgets aren't supported on this platform. The next version of the T3 Code phone app can add this widget.",
+  "a0a40e4f3b7652dd": [["label"], " entries"],
+  "6bfbb7478e35f0f6": "dictionary",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " ",
+        "via",
+        " ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
+  "215ec8bfe5df602c": "Still inserting skill instructions into this message.",
+  "3f03e263cdc77407": "Send again once they appear in the draft."
 }
