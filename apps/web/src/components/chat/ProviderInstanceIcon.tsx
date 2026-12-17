@@ -164,10 +164,10 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
                   "light-dark(color-mix(in srgb, var(--foreground) 10%, var(--background)), color-mix(in srgb, var(--foreground) 24%, var(--background)))",
               }),
           ...(inline
-            ? { marginLeft: rem(-tab.overlap), marginBottom: rem(-tab.drop) }
+            ? { marginInlineStart: rem(-tab.overlap), marginBottom: rem(-tab.drop) }
             : corner
-              ? { left: `calc(100% - ${rem(tab.overlap)})`, bottom: rem(-tab.drop) }
-              : { right: rem(-2), bottom: rem(-4) }),
+              ? { insetInlineStart: `calc(100% - ${rem(tab.overlap)})`, bottom: rem(-tab.drop) }
+              : { insetInlineEnd: rem(-2), bottom: rem(-4) }),
         }}
         aria-hidden
       >

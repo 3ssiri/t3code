@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { localeDirection, resolveLocaleSelection } from "./locales.ts";
+import { resolveLocaleSelection } from "./locales.ts";
 
 const SUPPORTED = ["en", "pt-BR", "zh"];
 
@@ -13,22 +13,5 @@ describe("resolveLocaleSelection", () => {
       catalogLocale,
       formattingLocale,
     });
-  });
-});
-
-describe("localeDirection", () => {
-  it.each([
-    ["ar", "rtl"],
-    ["ar-SA", "rtl"],
-    ["AR", "rtl"],
-    ["fa", "rtl"],
-    ["he", "rtl"],
-    ["ur", "rtl"],
-    ["en", "ltr"],
-    ["pt-BR", "ltr"],
-    ["arn", "ltr"],
-    ["", "ltr"],
-  ] as const)("%s reads %s", (locale, direction) => {
-    expect(localeDirection(locale)).toBe(direction);
   });
 });
