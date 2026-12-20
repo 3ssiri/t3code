@@ -96,16 +96,20 @@ const insertText = (text: string) => cdp().send("Input.insertText", { text });
 class LaunchRefused extends Schema.TaggedError<LaunchRefused>()("LaunchRefused", {}) {}
 
 function holdRpc<Input>(method: string, end: Effect.Effect<never, Error>) {
-  let release = () => {};
-  const held = new Promise<void>((resolve) => {
-    release = resolve;
-  });
+  const held = Promise.withResolvers<void>();
+  const received = Promise.withResolvers<void>();
   const calls: Input[] = [];
   const answer = answerRpc(method, (input: Input) => {
     calls.push(input);
-    return Effect.promise(() => held).pipe(Effect.andThen(end));
+    received.resolve();
+    return Effect.promise(() => held.promise).pipe(Effect.andThen(end));
   });
-  return { calls, release, [Symbol.dispose]: () => answer[Symbol.dispose]() };
+  return {
+    calls,
+    received: received.promise,
+    release: held.resolve,
+    [Symbol.dispose]: () => answer[Symbol.dispose](),
+  };
 }
 
 // The socket is the only fake layer.
@@ -259,7 +263,8 @@ it.each(["image only", "text with an image"] as const)(
     await expect.element(page.getByRole("img", { name: "shot.png" })).toBeVisible();
     if (kind === "text with an image") await insertText("Describe this");
     await userEvent.keyboard("{Enter}");
-    await vi.waitFor(() => expect(launch.calls).toHaveLength(1));
+    await launch.received;
+    expect(launch.calls).toHaveLength(1);
     await userEvent.keyboard("next draft");
     await expect.element(editor).toHaveTextContent("next draft");
     launch.release();
@@ -1303,17 +1308,22 @@ it("recovers a saved voice recording from IndexedDB when reloaded mid-upload", a
     createMemoryHistory({ initialEntries: [`/${ENVIRONMENT_ID}/${thread.id}`] }),
   );
   await router.load();
+  const uploaded = Promise.withResolvers<void>();
+  const unsubscribe = useComposerDraftStore.subscribe((state) => {
+    const recovered = state.getComposerDraft(threadRef)?.files[0];
+    if (recovered?.uploadedAttachmentId === "upload-1") uploaded.resolve();
+  });
+  using _uploadListener = { [Symbol.dispose]: unsubscribe };
   await using _app = await render(<AppRoot router={router} />, {
     // AppRoot brings its own router.
     router: false,
   });
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
 
-  await vi.waitFor(() => {
-    const recovered = useComposerDraftStore.getState().getComposerDraft(threadRef)?.files[0];
-    expect(recovered?.file).toBeInstanceOf(File);
-    expect(recovered?.uploadedAttachmentId).toBe("upload-1");
-  });
+  await uploaded.promise;
+  const recovered = useComposerDraftStore.getState().getComposerDraft(threadRef)?.files[0];
+  expect(recovered?.file).toBeInstanceOf(File);
+  expect(recovered?.uploadedAttachmentId).toBe("upload-1");
   await expect.element(page.getByText("Attach again")).not.toBeInTheDocument();
 });
 
