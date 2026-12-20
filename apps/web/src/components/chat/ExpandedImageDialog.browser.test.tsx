@@ -91,7 +91,11 @@ describe("ExpandedImageDialog", () => {
     canvas.height = 64;
     const src = canvas.toDataURL("image/png");
     const file = new File([await (await fetch(src)).blob()], "shot.png", { type: "image/png" });
-    const save = vi.fn(async (saved: File) => ({ src, file: saved }));
+    const saveStarted = Promise.withResolvers<void>();
+    const save = vi.fn(async (saved: File) => {
+      saveStarted.resolve();
+      return { src, file: saved };
+    });
     const edit = { file, name: "shot.png", mimeType: "image/png", save };
     await using screen = await render(
       <ExpandedImageDialog
@@ -138,9 +142,10 @@ describe("ExpandedImageDialog", () => {
     await expect.element(done).toHaveFocus();
 
     await userEvent.keyboard("{Enter}");
-    await vi.waitFor(() => expect(save).toHaveBeenCalledOnce());
+    await saveStarted.promise;
     await expect.element(done).not.toBeInTheDocument();
     await expect.element(page.getByRole("button", { name: "Draw on image" })).toHaveFocus();
+    expect(save).toHaveBeenCalledOnce();
   });
 
   it("picking a color swatch while typing a text label recolors the preview and saved image", async () => {
@@ -153,9 +158,9 @@ describe("ExpandedImageDialog", () => {
     context.fillRect(0, 0, canvas.width, canvas.height);
     const src = canvas.toDataURL("image/png");
     const file = new File([await (await fetch(src)).blob()], "shot.png", { type: "image/png" });
-    let savedFile: File | null = null;
+    const savedFile = Promise.withResolvers<File>();
     const save = vi.fn(async (saved: File) => {
-      savedFile = saved;
+      savedFile.resolve(saved);
       return { src, file: saved };
     });
     await using screen = await render(
@@ -212,11 +217,9 @@ describe("ExpandedImageDialog", () => {
     });
 
     await userEvent.click(screen.getByRole("button", { name: "Done" }));
-    await vi.waitFor(() => expect(save).toHaveBeenCalledOnce());
-    if (!savedFile) throw new Error("Expected flattened image file");
-
-    const bitmap = await createImageBitmap(savedFile);
+    const bitmap = await createImageBitmap(await savedFile.promise);
     using _bitmap = { [Symbol.dispose]: () => bitmap.close() };
+    expect(save).toHaveBeenCalledOnce();
     const decoded = document.createElement("canvas");
     decoded.width = bitmap.width;
     decoded.height = bitmap.height;

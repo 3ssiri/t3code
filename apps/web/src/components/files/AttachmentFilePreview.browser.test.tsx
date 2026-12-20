@@ -445,19 +445,27 @@ describe("bounded binary previews", () => {
     const file = new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>'], {
       type: "image/svg+xml",
     });
-    await using screen = await render(
+    const container = document.createElement("div");
+    const settled = Promise.withResolvers<{ type: string; src: string }>();
+    const onImageSettled = (event: Event) => {
+      if (event.target instanceof HTMLImageElement && event.target.alt === "logo.svg") {
+        settled.resolve({ type: event.type, src: event.target.src });
+      }
+    };
+    container.addEventListener("load", onImageSettled, true);
+    container.addEventListener("error", onImageSettled, true);
+    await using _screen = await render(
       <AttachmentFilePreview
         name="logo.svg"
         mimeType="image/svg+xml"
         sizeBytes={file.size}
         file={file}
       />,
+      { container },
     );
-    await vi.waitFor(() =>
-      expect(screen.container.querySelector("img")?.getAttribute("src")).toMatch(
-        /^data:image\/svg\+xml;base64,/,
-      ),
-    );
+    const { type, src } = await settled.promise;
+    expect(type).toBe("load");
+    expect(src).toMatch(/^data:image\/svg\+xml;base64,/);
   });
 
   it("reads a draft SVG again when retry is clicked after a failed read", async () => {
