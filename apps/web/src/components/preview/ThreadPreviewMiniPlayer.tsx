@@ -483,6 +483,7 @@ function MiniPlayerShell({
       gesture,
       {
         pointerId: event.pointerId,
+        pointerType: event.pointerType,
         buttons: event.buttons,
         clientX: event.clientX * inlineX,
         clientY: event.clientY,
