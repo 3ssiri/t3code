@@ -24,6 +24,10 @@ export function pickTarget(prState) {
   return prState === "MERGED" ? MAIN_TARGET : BRANCH_TARGET;
 }
 
+export function isPromisorMergeError(output) {
+  return /promisor|upload-pack: not our ref/i.test(output);
+}
+
 export function untranslatedKeys(en, ar, keepEnglish) {
   return Object.keys(en).filter(
     (key) => JSON.stringify(ar[key]) === JSON.stringify(en[key]) && !keepEnglish.has(key),
@@ -120,20 +124,28 @@ function replaceSection(markdown, section) {
 }
 
 function mergeAndCommit({ target, state }) {
-  const merge = run(`git merge --no-edit ${target}`);
+  let merge = run(`git merge --no-edit ${target}`);
   if (!merge.ok) {
-    const conflicts = run("git diff --name-only --diff-filter=U").stdout;
-    if (!conflicts)
-      throw new StepError(
-        `merge failed without conflicts:
+    let conflicts = run("git diff --name-only --diff-filter=U").stdout;
+    if (!conflicts && isPromisorMergeError(merge.out)) {
+      run("git merge --abort");
+      runOrThrow("git fetch --refetch upstream");
+      merge = run(`git merge --no-edit ${target}`);
+      conflicts = merge.ok ? "" : run("git diff --name-only --diff-filter=U").stdout;
+    }
+    if (!merge.ok) {
+      if (!conflicts)
+        throw new StepError(
+          `merge failed without conflicts:
 ${merge.out}`,
-        10,
-      );
-    throw new StepError(
-      `merge conflict:
+          10,
+        );
+      throw new StepError(
+        `merge conflict:
 ${conflicts}`,
-      2,
-    );
+        2,
+      );
+    }
   }
 
   runOrThrow("vp i --frozen-lockfile -- --yes");
@@ -158,6 +170,8 @@ ${conflicts}`,
     for (const key of untranslatedKeys(en, ar, keepEnglish))
       newKeys.push({ app, key, en: en[key] });
   }
+
+  runOrThrow(`vp fmt ${APPS.map((app) => `apps/${app}/src/i18n/translations/ar.json`).join(" ")}`);
 
   const check = run("vp run i18n:check");
   if (!check.ok) throw new StepError(check.out, 4);

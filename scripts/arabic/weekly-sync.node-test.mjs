@@ -1,6 +1,12 @@
 import * as NodeTest from "node:test";
 import * as NodeAssert from "node:assert/strict";
-import { daysLeft, pickTarget, reconcileCatalog, untranslatedKeys } from "./weekly-sync.mjs";
+import {
+  daysLeft,
+  isPromisorMergeError,
+  pickTarget,
+  reconcileCatalog,
+  untranslatedKeys,
+} from "./weekly-sync.mjs";
 
 NodeTest.test("target follows the PR state", () => {
   NodeAssert.equal(pickTarget("MERGED"), "upstream/main");
@@ -28,4 +34,15 @@ NodeTest.test("reconcile adds new keys, drops stale ones, follows en order", () 
     ["b", "B"],
     ["c", "ج"],
   ]);
+});
+NodeTest.test("detects partial-clone promisor merge errors", () => {
+  NodeAssert.equal(
+    isPromisorMergeError("fatal: could not fetch abc123 from promisor remote"),
+    true,
+  );
+  NodeAssert.equal(
+    isPromisorMergeError("fatal: remote error: upload-pack: not our ref 04cb407f"),
+    true,
+  );
+  NodeAssert.equal(isPromisorMergeError("error: Your local changes would be overwritten"), false);
 });
