@@ -97,6 +97,7 @@ export function Calendar({
   const fullDate = new Intl.DateTimeFormat(labelLocale, {
     dateStyle: "full",
     calendar: "gregory",
+    numberingSystem: "latn",
     timeZone,
   });
   const labels: Partial<Labels> = {
