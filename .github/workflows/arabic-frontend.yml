@@ -109,8 +109,8 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true >/dev/null
             gh release upload "$TAG" "$RUNNER_TEMP/$ASSET" --clobber
-            gh release edit "$TAG" --notes-file "$notes" --latest
+            gh release edit "$TAG" --notes-file "$notes" --latest=false
           else
             gh release create "$TAG" "$RUNNER_TEMP/$ASSET" --target "$GITHUB_SHA" \
-              --title "الواجهة العربية — أحدث نسخة" --notes-file "$notes" --latest
+              --title "الواجهة العربية — أحدث نسخة" --notes-file "$notes" --latest=false
           fi
