@@ -106,11 +106,18 @@ jobs:
 
           </div>
           NOTES
+          # `releases/latest` serves the Windows installer once one is published, and this release until then.
+          windows_published="$(gh api "repos/$GH_REPO/releases?per_page=100" \
+            --jq 'any(.[]; (.draft | not) and (.tag_name | startswith("arabic-windows-v")))')"
+          latest=true
+          if [[ "$windows_published" == true ]]; then latest=false; fi
+          # The README badge finds this title by its first words. It changes only after the new bundle is uploaded.
+          title="الواجهة العربية $(date -u +%Y-%m-%d)"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true >/dev/null
             gh release upload "$TAG" "$RUNNER_TEMP/$ASSET" --clobber
-            gh release edit "$TAG" --notes-file "$notes" --latest=false
+            gh release edit "$TAG" --title "$title" --notes-file "$notes" --latest="$latest"
           else
             gh release create "$TAG" "$RUNNER_TEMP/$ASSET" --target "$GITHUB_SHA" \
-              --title "الواجهة العربية — أحدث نسخة" --notes-file "$notes" --latest=false
+              --title "$title" --notes-file "$notes" --latest="$latest"
           fi
