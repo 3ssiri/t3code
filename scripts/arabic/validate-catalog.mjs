@@ -168,7 +168,9 @@ function objectSignatures(value, out = []) {
     for (const v of value) objectSignatures(v, out);
   } else if (value && typeof value === "object") {
     const d = value.d && typeof value.d === "object" ? value.d : null;
-    const b = d && d.b && typeof d.b === "object" ? Object.keys(d.b).sort() : null;
+    // Arabic plurals carry six forms where English carries two, so only the fallback is compared.
+    const keys = d && d.b && typeof d.b === "object" ? Object.keys(d.b).sort() : null;
+    const b = keys && d.t === "p" ? keys.filter((form) => form === "other") : keys;
     out.push(
       JSON.stringify({
         t: value.t ?? null,
@@ -182,6 +184,15 @@ function objectSignatures(value, out = []) {
       }),
     );
     if ("c" in value) objectSignatures(value.c, out);
+  }
+  return out;
+}
+
+function jsxPluralForms(value, out = []) {
+  if (Array.isArray(value)) for (const v of value) jsxPluralForms(v, out);
+  else if (value && typeof value === "object") {
+    if (value.d?.t === "p") out.push(new Set(Object.keys(value.d.b ?? {})));
+    jsxPluralForms(value.c, out);
   }
   return out;
 }
@@ -236,6 +247,10 @@ export function validateEntry(key, en, ar, opts = {}) {
       const a = objectSignatures(en).sort();
       const b = objectSignatures(ar).sort();
       if (!sameList(a, b)) add("jsx-structure", "element set differs from English");
+      for (const forms of jsxPluralForms(ar)) {
+        const missing = ["zero", "one", "two", "few", "many", "other"].filter((x) => !forms.has(x));
+        if (missing.length) add("plural-forms", `JSX plural misses ${missing.join(", ")}`);
+      }
     } else {
       checkIcu(en, ar, add);
     }

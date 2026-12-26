@@ -92,6 +92,20 @@ NodeTest.test("JSX fingerprint covers children and data", () => {
   );
   NodeAssert.deepEqual(rules(withData, [{ t: "Branch", i: 1, c: "طلب" }]), ["jsx-structure"]);
 });
+NodeTest.test("a JSX plural takes the six Arabic forms", () => {
+  const plural = (b) => [{ i: 2, v: "n" }, " ", { t: "Plural", i: 1, d: { b, t: "p" } }];
+  const en = plural({ one: "task", other: "tasks" });
+  const six = {
+    zero: "مهمة",
+    one: "مهمة",
+    two: "مهمتان",
+    few: "مهام",
+    many: "مهمة",
+    other: "مهمة",
+  };
+  NodeAssert.deepEqual(rules(en, plural(six)), []);
+  NodeAssert.deepEqual(rules(en, plural({ one: "مهمة", other: "مهام" })), ["plural-forms"]);
+});
 NodeTest.test("forbidden word is caught with Arabic proclitics", () => {
   for (const ar of ["الخيط", "والخيط", "بالخيط", "للخيط", "فالخيط", "وخيط"]) {
     NodeAssert.deepEqual(rules("New thread", ar), ["glossary-forbidden"], ar);
