@@ -193,6 +193,7 @@ function jsxPluralForms(value, out = []) {
   else if (value && typeof value === "object") {
     if (value.d?.t === "p") out.push(new Set(Object.keys(value.d.b ?? {})));
     jsxPluralForms(value.c, out);
+    for (const branch of Object.values(value.d?.b ?? {})) jsxPluralForms(branch, out);
   }
   return out;
 }

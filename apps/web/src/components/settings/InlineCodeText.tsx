@@ -8,7 +8,7 @@ export function InlineCodeText({ children }: { readonly children: string }) {
       part
     ) : (
       // oxlint-disable-next-line react/no-array-index-key -- Parts of one string have no other identity.
-      <code key={index} className="font-mono text-foreground">
+      <code dir="ltr" key={index} className="font-mono text-foreground">
         {part}
       </code>
     ),

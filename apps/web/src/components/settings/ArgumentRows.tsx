@@ -75,7 +75,7 @@ export function ArgumentRows({
           {rows.map((row, index) => {
             if (readOnly) {
               return (
-                <code key={row.id} className="block min-w-0 truncate text-xs">
+                <code dir="ltr" key={row.id} className="block min-w-0 truncate text-xs">
                   {row.value}
                 </code>
               );

@@ -456,7 +456,7 @@ export function WorktreeSetupCard({
           {collapsed && setupStage?.status === "failed" ? (
             <>
               {setupStage.detail ? (
-                <p className="mb-1 ml-8 wrap-anywhere text-xs text-muted-foreground tabular-nums">
+                <p className="mb-1 ms-8 wrap-anywhere text-xs text-muted-foreground tabular-nums">
                   {setupStage.detail}
                 </p>
               ) : null}

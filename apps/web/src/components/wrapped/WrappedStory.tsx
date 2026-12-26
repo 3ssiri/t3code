@@ -263,6 +263,7 @@ export function WrappedStory({
   return (
     <div
       className="hz-root hg-root"
+      dir="ltr"
       lang={locale}
       onClick={(event) => {
         // A pointer click must not leave a control focused, or the next Space presses it again.

@@ -348,7 +348,10 @@ export function ProviderEnvironmentSection(props: ProviderEnvironmentSectionProp
           {rows.map((variable, index) =>
             props.managed?.names.has(variable.name) ? (
               <div key={variable.id} className="flex min-w-0 flex-wrap items-center gap-1.5">
-                <code className="min-w-0 truncate text-xs @min-[32rem]/settings-row:w-2/5 @min-[32rem]/settings-row:shrink-0">
+                <code
+                  dir="ltr"
+                  className="min-w-0 truncate text-xs @min-[32rem]/settings-row:w-2/5 @min-[32rem]/settings-row:shrink-0"
+                >
                   {variable.name}
                 </code>
                 <span className="text-xs text-muted-foreground">{props.managed.reason}</span>

@@ -8,6 +8,9 @@ export const WRAPPED_CSS = `
 /* Korean breaks between words, and Japanese between phrases where the browser can find them. */
 .hz-root:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .hz-root:lang(ja){word-break:auto-phrase}
+.hz-root:lang(ar){text-align:left}
+.hz-root:lang(ar) :not(svg,svg *){letter-spacing:0!important;unicode-bidi:plaintext}
+.hz-root:lang(ar) svg text{unicode-bidi:plaintext}
 .hz-canvas{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;container:hz / size;overflow:hidden;touch-action:pan-y;--hz-m:clamp(24px,4.4cqw,88px);background:radial-gradient(120% 80% at 50% 0%,#0D0F14 0%,#07080B 62%)}
 .hz-beat{position:absolute;inset:0;contain:layout style paint;transform:translateZ(0)}
 .hz-abs{position:absolute}

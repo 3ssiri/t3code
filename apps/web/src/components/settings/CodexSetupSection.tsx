@@ -980,7 +980,10 @@ function ManagedPathRow({
       description={description}
       control={
         path ? (
-          <code className="max-w-full text-xs break-all text-muted-foreground select-all sm:max-w-80">
+          <code
+            dir="ltr"
+            className="max-w-full text-xs break-all text-muted-foreground select-all sm:max-w-80"
+          >
             {path}
           </code>
         ) : (
