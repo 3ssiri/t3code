@@ -209,6 +209,8 @@ function drawScene(ctx: CanvasRenderingContext2D, scene: Scene) {
       (ctx as unknown as { letterSpacing: string }).letterSpacing = `${p.track * p.size}px`;
       ctx.textAlign = p.anchor === "middle" ? "center" : p.anchor === "end" ? "right" : "left";
       ctx.textBaseline = "alphabetic";
+      // The page's bidi styles do not reach a canvas: each text follows its first letter, as on screen.
+      ctx.direction = /^\P{L}*[\u0590-\u08ff]/u.test(p.s) ? "rtl" : "ltr";
       ctx.fillStyle = p.fill;
       ctx.fillText(p.s, p.x, p.y);
     }
