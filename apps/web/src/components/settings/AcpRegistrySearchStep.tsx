@@ -209,6 +209,8 @@ export function AcpRegistrySearchStep({
           <InputGroupInput
             ref={searchInputRef}
             aria-label={gt`Search ACP Registry`}
+            // An empty field with dir="auto" is left to right, so the placeholder takes the page's direction.
+            dir={query ? "auto" : undefined}
             maxLength={ACP_REGISTRY_SEARCH_QUERY_MAX_LENGTH}
             disabled={preparingId !== null}
             enterKeyHint="search"
