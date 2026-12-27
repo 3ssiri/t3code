@@ -6,6 +6,13 @@
   --trees-font-family-override: var(--font-sans);
   --trees-font-size-override: 0.75rem;
 }
+/* Trees renders the name and extension as separate boxes, which RTL would swap. */
+[data-item-section="content"] {
+  direction: ltr;
+}
+:host(:dir(rtl)) button[aria-expanded="false"] svg[data-icon-name="file-tree-icon-chevron"] {
+  rotate: 180deg;
+}
 [data-truncate-content="visible"] {
   overflow: hidden;
   text-overflow: ellipsis;

@@ -55,7 +55,9 @@ function SearchOptionButton(props: {
       }
       label={props.label}
     >
-      <span className="font-mono">{props.children}</span>
+      <span className="font-mono" dir="ltr">
+        {props.children}
+      </span>
     </SharedTooltipTrigger>
   );
 }

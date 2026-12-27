@@ -484,6 +484,16 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 }
 
+/* An empty dir="auto" field counts as LTR, which reorders an RTL placeholder around Latin names. */
+@layer base {
+  :root:dir(rtl) :is(input, textarea)[dir="auto"]:placeholder-shown {
+    direction: rtl;
+    &::placeholder {
+      unicode-bidi: plaintext;
+    }
+  }
+}
+
 @utility glass-backdrop {
   -webkit-backdrop-filter: var(
     --glass-backdrop-filter,
