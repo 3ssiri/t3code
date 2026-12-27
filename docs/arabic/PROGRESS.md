@@ -75,56 +75,9 @@ https://github.com/pingdotgg/t3code/discussions/37962#discussioncomment-19719468
 
 - التاريخ: 2026-12-27
 - الهدف: `upstream/main` عند `a0a80c4911dea906ad5568e980908c652955c58c`
-- عدد المفاتيح الجديدة بلا ترجمة: 21
+- عدد المفاتيح الجديدة بلا ترجمة: 0
 - الأيام الباقية من مهلة الرد: -25
-- ملاحظات الفاحص: 29
-
-أول 20 ملاحظة (التطبيق والمفتاح والقاعدة):
-
-- `web:f8f6f073d678ce29` — untranslated
-- `web:89070b90c828c15d` — bidi-isolate
-- `web:89070b90c828c15d` — untranslated
-- `web:2241e48a05295b69` — bidi-isolate
-- `web:2241e48a05295b69` — untranslated
-- `web:c0d96bfefa386713` — plural-forms
-- `web:c0d96bfefa386713` — bidi-isolate
-- `web:c0d96bfefa386713` — untranslated
-- `web:47941cb21442b684` — plural-forms
-- `web:47941cb21442b684` — untranslated
-- `web:850ba6fd38377f70` — untranslated
-- `web:5c77c39ac18de9b7` — plural-forms
-- `web:5c77c39ac18de9b7` — untranslated
-- `web:8d57cc63381c466a` — plural-forms
-- `web:8d57cc63381c466a` — untranslated
-- `web:5a7a9cc6bf56f8b1` — untranslated
-- `web:f9f76d8292350d09` — untranslated
-- `web:f644a73f0a47810d` — untranslated
-- `web:0408f69f10dfe816` — untranslated
-- `web:7e11663d5385e332` — untranslated
-
-المفاتيح (المفتاح والنص الإنجليزي):
-
-- `web:f8f6f073d678ce29` — "Checkpoint skipped: over 256 MB of new data in a project folder. Its changes in this turn can't be shown as a diff, and a rewind may not restore it. To save checkpoints again, add large build or cache folders to .gitignore."
-- `web:89070b90c828c15d` — [["changeRequest"]," #",["number"]," already merged"]
-- `web:2241e48a05295b69` — [["changeRequest"]," #",["number"]," already closed"]
-- `web:c0d96bfefa386713` — [["watching","plural",{"one":["Watching ",["watching"]," pull request, ",["unwatched"]," not watched"],"other":["Watching ",["watching"]," pull requests, ",["unwatched"]," not watched"]}]]
-- `web:47941cb21442b684` — [["count","plural",{"one":["Did not watch ",["count"]," pull request"],"other":["Did not watch ",["count"]," pull requests"]}]]
-- `web:850ba6fd38377f70` — "Could not stop sharing"
-- `web:5c77c39ac18de9b7` — [["count","plural",{"one":["Tried to change ",["count"]," file"],"other":["Tried to change ",["count"]," files"]}]]
-- `web:8d57cc63381c466a` — [["count","plural",{"one":["Tried to run ",["count"]," command"],"other":["Tried to run ",["count"]," commands"]}]]
-- `web:5a7a9cc6bf56f8b1` — "Agents here can then launch, message and wait on threads on each machine you pick. Each appears under Clients in that machine's Sharing & access, where it can be revoked."
-- `web:f9f76d8292350d09` — "Agents here can then launch, message and wait on threads there. It appears under Clients in that environment's Sharing & access, where it can be revoked."
-- `web:f644a73f0a47810d` — "New threads use the current thread’s model or your last pick, then the model shown here. Projects can override this."
-- `web:0408f69f10dfe816` — "This machine could not look up the latest version. A newer one may be out."
-- `web:7e11663d5385e332` — "Shared threads"
-- `web:7281db75fc850ed0` — "guest link stop sharing revoke end access"
-- `web:4e571ddcd370f1fc` — "Unload now"
-- `web:8d657deca274c0d6` — "Fold short subagent and pull request updates once a newer reply replaces them. Expand the work duration to see them again."
-- `web:344b046f45cf423f` — "Fold background updates"
-- `web:d5bb83c5a9dc2b6a` — "beta collapse hide subagent review pull request watch status replies chat"
-- `web:0f50fb9f56cfb67d` — "Create a link on a machine: Settings → Sharing & access → Clients → Create link, then paste its code here."
-- `web:2dda864ac26b7a41` — ["Create a link on ",{"i":1,"v":"v"},": Settings → Sharing & access → Clients → Create link, then paste its code here."]
-- `web:b69a52f49e86a2bd` — ["Could not check for provider updates: ",["machines"]]
+- ملاحظات الفاحص: 0
 
 ## طريقة التشغيل والفحص على هذا الجهاز
 
