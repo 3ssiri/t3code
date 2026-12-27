@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { ProcessSignalActions } from "./ProcessSignalActions";
 import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
-import type { BackgroundBooleanState } from "@t3tools/contracts/background";
+import type { BackgroundBooleanState, HostPowerThermalState } from "@t3tools/contracts/background";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
   ResourceAttributionEntry,
@@ -149,6 +149,42 @@ function booleanStateLabel(
   return resolve(msg("Unknown"));
 }
 
+function thermalStateLabel(
+  state: HostPowerThermalState,
+  resolve: MessageResolver = mSource,
+): string {
+  switch (state) {
+    case "unknown":
+      return resolve(msg({ context: "host thermal state" })`unknown`);
+    case "nominal":
+      return resolve(msg({ context: "host thermal state" })`nominal`);
+    case "fair":
+      return resolve(msg({ context: "host thermal state" })`fair`);
+    case "serious":
+      return resolve(msg({ context: "host thermal state" })`serious`);
+    case "critical":
+      return resolve(msg({ context: "host thermal state" })`critical`);
+  }
+}
+
+function sourceStatusLabel(
+  status: ResourceTelemetrySourceStatus,
+  resolve: MessageResolver = mSource,
+): string {
+  switch (status) {
+    case "starting":
+      return resolve(msg({ context: "telemetry collector status" })`starting`);
+    case "healthy":
+      return resolve(msg({ context: "telemetry collector status" })`healthy`);
+    case "degraded":
+      return resolve(msg({ context: "telemetry collector status" })`degraded`);
+    case "unavailable":
+      return resolve(msg({ context: "telemetry collector status" })`unavailable`);
+    case "stopped":
+      return resolve(msg({ context: "telemetry collector status" })`stopped`);
+  }
+}
+
 function sourceStatusTone(status: ResourceTelemetrySourceStatus): "default" | "warning" | "danger" {
   if (status === "healthy") return "default";
   if (status === "starting" || status === "degraded") return "warning";
@@ -169,6 +205,7 @@ function SourceStatusBadge({
       }
     | undefined;
 }) {
+  const messages = useMessages();
   const tone = presentation?.tone ?? sourceStatusTone(status);
   return (
     <span
@@ -189,7 +226,7 @@ function SourceStatusBadge({
           tone === "danger" && "bg-destructive",
         )}
       />
-      {label} {presentation?.label ?? status}
+      {label} {presentation?.label ?? sourceStatusLabel(status, messages)}
     </span>
   );
 }
@@ -1195,7 +1232,7 @@ function ResourceTelemetryDiagnosticsBody({
               }
               detail={
                 snapshot
-                  ? gt`${{ thermalState: snapshot.power.thermalState }} thermal state`
+                  ? gt`${{ thermalState: thermalStateLabel(snapshot.power.thermalState, messages) }} thermal state`
                   : undefined
               }
               tone={speedLimit !== null && speedLimit < 80 ? "warning" : "default"}
@@ -1296,7 +1333,7 @@ function ResourceTelemetryDiagnosticsBody({
                 />
                 <DetailRow
                   label={gt`Thermal`}
-                  value={snapshot.power.thermalState}
+                  value={thermalStateLabel(snapshot.power.thermalState, messages)}
                   valueClassName={
                     snapshot.power.thermalState === "serious" ||
                     snapshot.power.thermalState === "critical"
