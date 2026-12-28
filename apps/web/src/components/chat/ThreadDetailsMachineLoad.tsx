@@ -126,7 +126,7 @@ function DiskTooltip({
                 ) : null}
               </span>
               <span className="whitespace-nowrap text-end text-foreground/80">
-                {`${formatBytes(disk.usedBytes)} / ${formatBytes(disk.totalBytes)}`}
+                <bdi dir="ltr">{`${formatBytes(disk.usedBytes)} / ${formatBytes(disk.totalBytes)}`}</bdi>
               </span>
               <span className="whitespace-nowrap text-end text-muted-foreground">
                 {`${disk.usedPercent}%`}
