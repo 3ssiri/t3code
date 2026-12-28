@@ -1,7 +1,10 @@
 name: PR Size
 
+# Fork change: GitHub blocks pull_request_target on public repositories by default, so every
+# run failed at startup. pull_request has a write token only for branches of this repository;
+# pull requests from forks get a read-only token, so they are skipped.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 permissions:
@@ -17,18 +20,20 @@ concurrency:
 jobs:
   label:
     name: Label PR size
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       issues: read
       pull-requests: write
     steps:
-      # This pull_request_target job may fetch untrusted PR commits only as passive
+      # This job may fetch untrusted PR commits only as passive
       # git data. Do not add dependency installs, build/test scripts, or cache
-      # actions here; use pull_request plus workflow_run for that pattern instead.
+      # actions here; its token can write to pull requests.
       - name: Checkout base repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           filter: blob:none
           sparse-checkout: .github/scripts/test-delta.cjs
