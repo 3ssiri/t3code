@@ -1672,11 +1672,11 @@ function PullRequestCodeTab({
           </span>
           {filesViewed.enabled && files.length > 0 ? (
             <span className="flex min-w-0 items-center gap-1 tabular-nums">
-              <span className="shrink-0">
+              <bdi dir="ltr" className="shrink-0">
                 {viewedCount}
                 {viewedCountSuffix} / {fileCount}
                 {fileCountSuffix}
-              </span>
+              </bdi>
               <span className="truncate">
                 {viewedFilesStore === "environment"
                   ? gt`viewed in ${{ app: APP_BASE_NAME }}`

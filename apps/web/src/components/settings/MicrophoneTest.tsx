@@ -241,7 +241,9 @@ export function MicrophoneTest({
         className="ms-auto shrink-0 text-xs tabular-nums text-muted-foreground"
         aria-label={gt`Recording time`}
       >
-        {formatTime(elapsed)} / {formatTime(LOOPBACK_SECONDS)}
+        <bdi dir="ltr">
+          {formatTime(elapsed)} / {formatTime(LOOPBACK_SECONDS)}
+        </bdi>
       </span>
       <meter
         aria-label={gt`Microphone input level`}
@@ -353,7 +355,9 @@ function MicrophonePlayback({ src, duration }: { src: string; duration: number }
         />
       )}
       <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-        {formatTime(position)} / {formatTime(duration)}
+        <bdi dir="ltr">
+          {formatTime(position)} / {formatTime(duration)}
+        </bdi>
       </span>
     </>
   );
