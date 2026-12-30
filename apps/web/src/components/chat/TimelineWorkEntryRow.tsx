@@ -670,7 +670,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
           )
       : null;
   const plainBody = expandedBody ? (
-    <pre dir="auto" className={toolCallExpandedBodyClassName}>
+    <pre dir="auto" aria-keyshortcuts="Space Shift+Space" className={toolCallExpandedBodyClassName}>
       {expandedBody}
     </pre>
   ) : null;
